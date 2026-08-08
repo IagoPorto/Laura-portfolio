@@ -1,0 +1,300 @@
+export const site = {
+	name: 'Laura Blanco Pereiro',
+	monogram: 'LB',
+	role: 'Test Engineer',
+	location: 'Vigo, Galicia, España',
+	email: 'laura.blanco.pereiro@gmail.com',
+	linkedin: 'https://www.linkedin.com/in/laurablancopereiro',
+	github: 'https://github.com/LauraBlancoPereiro',
+};
+
+export type Locale = 'es' | 'en';
+
+export interface SkillGroup {
+	name: string;
+	items: string[];
+}
+
+export interface Job {
+	company: string;
+	position: string;
+	period: string;
+	bullets: string[];
+}
+
+export interface Project {
+	name: string;
+	kind: string;
+	description: string;
+	tech: string[];
+}
+
+export interface Content {
+	meta: {
+		title: string;
+		description: string;
+		jsonLd: string;
+	};
+	nav: { about: string; experience: string; skills: string; projects: string; contact: string };
+	hero: {
+		greeting: string;
+		role: string;
+		tagline: string;
+		summary: string;
+		ctaContact: string;
+		ctaLinkedin: string;
+	};
+	about: { title: string; paragraphs: string[] };
+	experience: { title: string; roles: Job[] };
+	skills: { title: string; intro: string; groups: SkillGroup[] };
+	projects: { title: string; intro: string; items: Project[] };
+	education: { title: string; degree: string; school: string; period: string };
+	contact: { title: string; text: string; email: string; linkedin: string; github: string };
+	footer: { rights: string; madeWith: string };
+}
+
+const es: Content = {
+	meta: {
+		title: 'Laura Blanco Pereiro — Test Engineer & Desarrolladora Full Stack',
+		description:
+			'Test Engineer en Vigo: automatización de pruebas con Robot Framework y Python, análisis de anomalías en ECUs de automoción y desarrollo Full Stack (React, Django, Vue).',
+		jsonLd: 'Ingeniera de Telecomunicaciones, Test Engineer y desarrolladora Full Stack afincada en Vigo.',
+	},
+	nav: { about: 'Sobre mí', experience: 'Experiencia', skills: 'Habilidades', projects: 'Proyectos', contact: 'Contacto' },
+	hero: {
+		greeting: 'Hola, soy',
+		role: 'Test Engineer y desarrolladora web',
+		tagline: 'Convierto el rigor técnico en calidad que se nota, con una pizca de creatividad.',
+		summary:
+			'Más de tres años en el sector tecnológico: empecé como desarrolladora Full Stack y hoy automatizo pruebas y detecto anomalías en sistemas de automoción para grandes fabricantes europeos.',
+		ctaContact: 'Hablemos',
+		ctaLinkedin: 'Ver LinkedIn',
+	},
+	about: {
+		title: 'Sobre mí',
+		paragraphs: [
+			'Soy ingeniera de telecomunicaciones por la Universidade de Vigo. Mi carrera empezó en Technica Engineering como desarrolladora Full Stack y hoy me dedico a la automatización de pruebas, velando por que el software del sector de la automoción cumpla los estándares de calidad de los fabricantes más exigentes.',
+			'Me mueve el equilibrio entre rigor y creatividad: me gusta escribir código limpio, diseñar soluciones centradas en las personas y trabajar codo con codo con el cliente. La tecnología que uso habitualmente incluye React, TypeScript, Python, Django y Robot Framework.',
+			'Vivo en Vigo. Cuando no estoy automatizando una prueba o afinando una interfaz, me encontrarás buscando ese detalle que hace especial cada proyecto.',
+		],
+	},
+	experience: {
+		title: 'Experiencia',
+		roles: [
+			{
+				company: 'Technica Engineering Spain',
+				position: 'Test Engineer',
+				period: 'Enero 2024 — Actualidad',
+				bullets: [
+					'Automatización de flujos de prueba con Robot Framework y Python, mejorando la cobertura de testing y reduciendo los tiempos de validación manual.',
+					'Detección y análisis de anomalías funcionales en ECUs utilizadas por fabricantes líderes del sector automotriz.',
+					'Ejecución de pruebas manuales y automatizadas para validar funcionalidades clave, asegurando el cumplimiento de los requisitos técnicos y de calidad del cliente.',
+					'Gestión de herramientas de testing para la simulación y análisis de redes de comunicación (CAN, LIN, Ethernet).',
+					'Integración de IA y manejo de agentes en los flujos de prueba para acelerar la detección y el análisis de incidencias.',
+					'Comunicación constante con el cliente, incluyendo reporte de resultados y coordinación de pruebas conjuntas.',
+					'Soporte técnico a otras empresas a través de una plataforma especializada.',
+				],
+			},
+			{
+				company: 'Technica Engineering Spain',
+				position: 'Prácticas — Desarrolladora Full Stack',
+				period: 'Julio 2023 — Diciembre 2023',
+				bullets: [
+					'Desarrollo de un webserver para la gestión de dispositivos hardware de la empresa y diseño de su arquitectura.',
+					'Implementación de una API con Python y Django.',
+					'Construcción de la interfaz de usuario con JavaScript, Vue.js y Quasar.',
+					'Creación de la base de datos con PostgreSQL y módulo de gestión de usuarios con Active Directory y LDAP.',
+					'Pruebas de estrés para validar el rendimiento, tests unitarios y participación en metodologías ágiles (Scrum).',
+				],
+			},
+		],
+	},
+	skills: {
+		title: 'Habilidades',
+		intro: 'El conjunto de herramientas con el que trabajo cada día.',
+		groups: [
+			{
+				name: 'Testing',
+				items: ['Robot Framework', 'Automatización de pruebas', 'Pruebas manuales', 'Test unitarios', 'CAN · LIN · Ethernet', 'Firewall Protocol', 'Análisis de ECUs'],
+			},
+			{
+				name: 'Desarrollo',
+				items: [
+					'React.js',
+					'TypeScript',
+					'JavaScript',
+					'Vue.js',
+					'Quasar',
+					'HTML & CSS',
+					'Python',
+					'Django',
+					'REST APIs',
+					'PostgreSQL',
+					'DDD',
+					'Git',
+					'Active Directory · LDAP',
+					'Scrum',
+					'Comunicación con cliente',
+				],
+			},
+		],
+	},
+	projects: {
+		title: 'Proyectos',
+		intro: 'Un vistazo a mi trabajo más destacado.',
+		items: [
+			{
+				name: 'Webserver para gestión de dispositivos',
+				kind: 'Proyecto profesional',
+				description:
+					'Aplicación completa para gestionar dispositivos hardware internos: desde el diseño de la arquitectura hasta la interfaz, la API y la base de datos. Incluye gestión de usuarios con Active Directory y LDAP, pruebas de estrés y tests unitarios.',
+				tech: ['Django', 'Vue.js', 'Quasar', 'PostgreSQL', 'LDAP'],
+			},
+			{
+				name: 'Automatización de pruebas de ECUs',
+				kind: 'Proyecto profesional',
+				description:
+					'Diseño y automatización de flujos de prueba para unidades de control electrónico (ECUs) de fabricantes líderes de automoción, con Robot Framework y Python, incluyendo análisis de redes CAN, LIN y Ethernet.',
+				tech: ['Robot Framework', 'Python', 'CAN', 'LIN', 'Ethernet'],
+			},
+		],
+	},
+	education: {
+		title: 'Formación',
+		degree: 'Ingeniería de Telecomunicaciones — mención Telemática',
+		school: 'Universidade de Vigo',
+		period: 'Julio 2024',
+	},
+	contact: {
+		title: 'Hablemos',
+		text: '¿Tienes un proyecto, una oportunidad o simplemente quieres saludar? Escríbeme y hablamos.',
+		email: 'Enviar un correo',
+		linkedin: 'LinkedIn',
+		github: 'GitHub',
+	},
+	footer: { rights: 'Laura Blanco Pereiro. Todos los derechos reservados.', madeWith: 'Hecho con cariño en Vigo.' },
+};
+
+const en: Content = {
+	meta: {
+		title: 'Laura Blanco Pereiro — Test Engineer & Full Stack Developer',
+		description:
+			'Test Engineer with 3+ years in tech: test automation with Robot Framework and Python, anomaly detection in automotive ECUs, and Full Stack development (Django, Vue.js, React). Based in Vigo, Spain.',
+		jsonLd: 'Telecommunications engineer, Test Engineer and Full Stack developer based in Vigo.',
+	},
+	nav: { about: 'About', experience: 'Experience', skills: 'Skills', projects: 'Projects', contact: 'Contact' },
+	hero: {
+		greeting: 'Hi, I am',
+		role: 'Test Engineer & web developer',
+		tagline: 'Turning technical rigour into quality you can feel, with a hint of creativity.',
+		summary:
+			'Three-plus years in tech: I started as a Full Stack developer and today I automate tests and detect anomalies in automotive systems for major European manufacturers.',
+		ctaContact: 'Get in touch',
+		ctaLinkedin: 'View LinkedIn',
+	},
+	about: {
+		title: 'About me',
+		paragraphs: [
+			'I hold a telecommunications engineering degree from the Universidade de Vigo. My career started at Technica Engineering as a Full Stack developer, and today I focus on test automation, making sure automotive software meets the quality standards of the most demanding manufacturers.',
+			'I am driven by the balance between rigour and creativity: writing clean code, designing people-centred solutions and working shoulder to shoulder with the client. My everyday stack includes React, TypeScript, Python, Django and Robot Framework.',
+			'I live in Vigo. When I am not automating a test or fine-tuning an interface, you will find me chasing the little detail that makes each project special.',
+		],
+	},
+	experience: {
+		title: 'Experience',
+		roles: [
+			{
+				company: 'Technica Engineering Spain',
+				position: 'Test Engineer',
+				period: 'January 2024 — Present',
+				bullets: [
+					'Automated test flows with Robot Framework and Python, improving test coverage and cutting manual validation time.',
+					'Detected and analysed functional anomalies in ECUs used by leading automotive manufacturers.',
+					'Ran manual and automated tests to validate key features and ensure client technical and quality requirements are met.',
+					'Managed testing tools for simulating and analysing communication networks (CAN, LIN, Ethernet).',
+					'Brought AI and agent orchestration into test flows to speed up anomaly detection and analysis.',
+					'Kept constant communication with the client, reporting results and coordinating joint testing.',
+					'Provided technical support to other companies through a specialised platform.',
+				],
+			},
+			{
+				company: 'Technica Engineering Spain',
+				position: 'Internship — Full Stack Developer',
+				period: 'July 2023 — December 2023',
+				bullets: [
+					'Built a web server for managing the company\'s hardware devices and designed its architecture.',
+					'Implemented an API with Python and Django.',
+					'Built the user interface with JavaScript, Vue.js and Quasar.',
+					'Created the database with PostgreSQL and a user-management module with Active Directory and LDAP.',
+					'Ran stress tests to validate performance, wrote unit tests and took part in Scrum ceremonies.',
+				],
+			},
+		],
+	},
+	skills: {
+		title: 'Skills',
+		intro: 'The toolbox I work with every day.',
+		groups: [
+			{
+				name: 'Testing',
+				items: ['Robot Framework', 'Test automation', 'Manual testing', 'Unit tests', 'CAN · LIN · Ethernet', 'Firewall Protocol', 'ECU analysis'],
+			},
+			{
+				name: 'Development',
+				items: [
+					'React.js',
+					'TypeScript',
+					'JavaScript',
+					'Vue.js',
+					'Quasar',
+					'HTML & CSS',
+					'Python',
+					'Django',
+					'REST APIs',
+					'PostgreSQL',
+					'DDD',
+					'Git',
+					'Active Directory · LDAP',
+					'Scrum',
+					'Client communication',
+				],
+			},
+		],
+	},
+	projects: {
+		title: 'Projects',
+		intro: 'A look at my most notable work.',
+		items: [
+			{
+				name: 'Web server for device management',
+				kind: 'Professional project',
+				description:
+					'Full application to manage internal hardware devices: from architecture design to UI, API and database. Includes user management with Active Directory and LDAP, stress tests and unit tests.',
+				tech: ['Django', 'Vue.js', 'Quasar', 'PostgreSQL', 'LDAP'],
+			},
+			{
+				name: 'ECU test automation',
+				kind: 'Professional project',
+				description:
+					'Designed and automated test flows for electronic control units (ECUs) of leading automotive manufacturers using Robot Framework and Python, including analysis of CAN, LIN and Ethernet networks.',
+				tech: ['Robot Framework', 'Python', 'CAN', 'LIN', 'Ethernet'],
+			},
+		],
+	},
+	education: {
+		title: 'Education',
+		degree: 'Telecommunications Engineering — Telematics track',
+		school: 'Universidade de Vigo',
+		period: 'July 2024',
+	},
+	contact: {
+		title: 'Let\'s talk',
+		text: 'Have a project, an opportunity or just want to say hi? Drop me a line and let\'s talk.',
+		email: 'Send an email',
+		linkedin: 'LinkedIn',
+		github: 'GitHub',
+	},
+	footer: { rights: 'Laura Blanco Pereiro. All rights reserved.', madeWith: 'Made with love in Vigo.' },
+};
+
+export const ui: Record<Locale, Content> = { es, en };
