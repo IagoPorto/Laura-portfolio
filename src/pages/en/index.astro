@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import Portfolio from '../../components/Portfolio.astro';
+import { ui } from '../../i18n/content';
+const t = ui.en;
+---
+
+<Base locale="en" t={t}>
+	<Portfolio locale="en" t={t} />
+</Base>
