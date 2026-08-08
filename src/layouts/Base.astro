@@ -1,0 +1,549 @@
+---
+import { site, type Content, type Locale } from '../i18n/content';
+
+interface Props {
+	locale: Locale;
+	t: Content;
+}
+
+const { locale, t } = Astro.props;
+const htmlLang = locale === 'es' ? 'es-ES' : 'en-GB';
+
+const origin = Astro.site?.origin ?? '';
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const esAbs = origin + base;
+const enAbs = origin + base + 'en/';
+const esUrl = base;
+const enUrl = base + 'en/';
+const ogImage = esAbs + 'og.svg';
+const ogLocale = locale === 'es' ? 'es_ES' : 'en_US';
+
+const person = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: site.name,
+	jobTitle: site.role,
+	description: t.meta.jsonLd,
+	url: canonical,
+	image: ogImage,
+	email: `mailto:${site.email}`,
+	sameAs: [site.linkedin, site.github],
+	address: {
+		'@type': 'PostalAddress',
+		addressLocality: 'Vigo',
+		addressRegion: 'Galicia',
+		addressCountry: 'ES',
+	},
+	alumniOf: 'Universidade de Vigo',
+	knowsAbout: ['React', 'TypeScript', 'Python', 'Django', 'Robot Framework', 'Test automation'],
+};
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+		<meta name="theme-color" content="#fffdfa" />
+		<title>{t.meta.title}</title>
+		<meta name="description" content={t.meta.description} />
+		<meta name="robots" content="index, follow" />
+
+		<link rel="canonical" href={canonical} />
+		<link rel="alternate" hreflang="es" href={esAbs} />
+		<link rel="alternate" hreflang="en" href={enAbs} />
+		<link rel="alternate" hreflang="x-default" href={esAbs} />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={site.name} />
+		<meta property="og:title" content={t.meta.title} />
+		<meta property="og:description" content={t.meta.description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:locale" content={ogLocale} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:alt" content={t.meta.title} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={t.meta.title} />
+		<meta name="twitter:description" content={t.meta.description} />
+		<meta name="twitter:image" content={ogImage} />
+
+		<script type="application/ld+json" set:html={JSON.stringify(person)}></script>
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Karla:wght@400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body>
+		<a class="skip" href="#main">{locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
+		<header class="site-header">
+			<nav class="nav" aria-label="Main">
+				<a class="brand" href={esUrl} aria-label={site.name} title={site.name}>
+					<span class="monogram" aria-hidden="true">{site.monogram}</span>
+				</a>
+				<ul class="nav-links">
+					<li><a href={`${base}#about`}>{t.nav.about}</a></li>
+					<li><a href={`${base}#experience`}>{t.nav.experience}</a></li>
+					<li><a href={`${base}#skills`}>{t.nav.skills}</a></li>
+					<li><a href={`${base}#projects`}>{t.nav.projects}</a></li>
+					<li><a href={`${base}#contact`}>{t.nav.contact}</a></li>
+				</ul>
+				<div class="lang">
+					<a class={locale === 'es' ? 'active' : ''} href={esUrl} lang="es" aria-label="Español">ES</a>
+					<span class="lang-sep" aria-hidden="true">/</span>
+					<a class={locale === 'en' ? 'active' : ''} href={enUrl} lang="en" aria-label="English">EN</a>
+				</div>
+			</nav>
+		</header>
+
+		<slot />
+
+		<footer class="site-footer">
+			<p>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</p>
+			<p class="made-with">{t.footer.madeWith}</p>
+		</footer>
+
+		<style is:global>
+			:root {
+				--bg: #fffdfa;
+				--bg-alt: #faf3ec;
+				--ink: #2b211c;
+				--muted: #6f625a;
+				--accent: #bc4a30;
+				--accent-deep: #a3442f;
+				--accent-soft: #f5e3d8;
+				--line: #ece1d8;
+				--serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+				--sans: 'Karla', system-ui, -apple-system, 'Segoe UI', sans-serif;
+				--shadow: 0 10px 30px -18px rgba(188, 74, 48, 0.35);
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			html {
+				scroll-behavior: smooth;
+			}
+
+			body {
+				margin: 0;
+				background: var(--bg);
+				color: var(--ink);
+				font-family: var(--sans);
+				font-size: 17px;
+				line-height: 1.6;
+				-webkit-font-smoothing: antialiased;
+			}
+
+			img,
+			svg {
+				display: block;
+				max-width: 100%;
+			}
+
+			a {
+				color: var(--accent);
+				text-decoration: none;
+			}
+
+			a:hover {
+				color: var(--accent-deep);
+			}
+
+			.skip {
+				position: absolute;
+				left: -9999px;
+				top: 0;
+				background: var(--accent);
+				color: #fff;
+				padding: 0.6rem 1rem;
+				z-index: 100;
+			}
+
+			.skip:focus {
+				left: 0;
+			}
+
+			:focus-visible {
+				outline: 2px solid var(--accent);
+				outline-offset: 3px;
+			}
+
+			.site-header {
+				position: sticky;
+				top: 0;
+				z-index: 50;
+				background: rgba(255, 253, 250, 0.92);
+				backdrop-filter: blur(8px);
+				border-bottom: 1px solid var(--line);
+			}
+
+			.nav {
+				max-width: 1080px;
+				margin: 0 auto;
+				padding: 0.8rem 1.5rem;
+				display: flex;
+				align-items: center;
+				gap: 1rem;
+			}
+
+			.brand {
+				display: flex;
+				align-items: center;
+			}
+
+			.monogram {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 42px;
+				height: 42px;
+				border-radius: 12px;
+				background: var(--accent);
+				color: #fff;
+				font-family: var(--serif);
+				font-weight: 600;
+				font-size: 1.1rem;
+				letter-spacing: 0.02em;
+			}
+
+			.nav-links {
+				list-style: none;
+				display: flex;
+				gap: 1.4rem;
+				margin: 0 0 0 auto;
+				padding: 0;
+				align-items: center;
+			}
+
+			.nav-links a {
+				color: var(--ink);
+				font-size: 0.95rem;
+				font-weight: 500;
+				position: relative;
+			}
+
+			.nav-links a::after {
+				content: '';
+				position: absolute;
+				left: 0;
+				bottom: -5px;
+				width: 100%;
+				height: 2px;
+				border-radius: 1px;
+				background: var(--accent);
+				transform: scaleX(0);
+				transform-origin: left;
+				transition: transform 0.25s ease;
+			}
+
+			.nav-links a:hover,
+			.nav-links a.active {
+				color: var(--accent);
+			}
+
+			.nav-links a:hover::after,
+			.nav-links a.active::after {
+				transform: scaleX(1);
+			}
+
+			.lang {
+				display: flex;
+				align-items: center;
+				gap: 0.4rem;
+				font-size: 0.85rem;
+				font-weight: 600;
+			}
+
+			.lang a {
+				color: var(--muted);
+			}
+
+			.lang a.active {
+				color: var(--accent);
+				text-decoration: underline;
+				text-underline-offset: 3px;
+			}
+
+			.lang-sep {
+				color: var(--line);
+			}
+
+			main {
+				max-width: 1080px;
+				margin: 0 auto;
+				padding: 0 1.5rem;
+			}
+
+			section {
+				padding: 5rem 0;
+				scroll-margin-top: 5rem;
+			}
+
+			.section-title {
+				font-family: var(--serif);
+				font-weight: 600;
+				font-size: clamp(2rem, 4vw, 2.6rem);
+				margin: 0 0 0.4rem;
+				letter-spacing: -0.01em;
+			}
+
+			.section-intro {
+				color: var(--muted);
+				margin: 0 0 2.5rem;
+				max-width: 60ch;
+			}
+
+			.site-footer {
+				border-top: 1px solid var(--line);
+				text-align: center;
+				color: var(--muted);
+				font-size: 0.9rem;
+				padding: 2.5rem 1.5rem;
+			}
+
+			.site-footer p {
+				margin: 0.2rem 0;
+			}
+
+			.made-with {
+				color: var(--accent);
+				font-family: var(--serif);
+				font-style: italic;
+			}
+
+			.reveal {
+				opacity: 0;
+				transform: translateY(26px);
+				transition: opacity 0.7s ease, transform 0.7s ease;
+			}
+
+			.reveal.in {
+				opacity: 1;
+				transform: none;
+			}
+
+			.blob {
+				position: absolute;
+				border-radius: 50%;
+				filter: blur(60px);
+				pointer-events: none;
+				z-index: 0;
+			}
+
+			.blob-1 {
+				width: 360px;
+				height: 360px;
+				top: -90px;
+				left: -80px;
+				background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+				animation: drift 16s ease-in-out infinite;
+			}
+
+			.blob-2 {
+				width: 320px;
+				height: 320px;
+				bottom: -110px;
+				right: -70px;
+				background: radial-gradient(circle, #f8e3d6, transparent 70%);
+				animation: drift 20s ease-in-out infinite reverse;
+			}
+
+			@keyframes drift {
+				0%,
+				100% {
+					transform: translate(0, 0);
+				}
+
+				50% {
+					transform: translate(28px, 34px);
+				}
+			}
+
+			.cursor-dot,
+			.cursor-ring,
+			.cursor-spark {
+				position: fixed;
+				top: 0;
+				left: 0;
+				pointer-events: none;
+				opacity: 0;
+				z-index: 9999;
+				will-change: transform;
+			}
+
+			.cursor-dot {
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background: var(--accent);
+				box-shadow: 0 0 12px 2px rgba(188, 74, 48, 0.55);
+				transition: opacity 0.2s ease;
+			}
+
+			.cursor-ring {
+				width: 48px;
+				height: 48px;
+				border-radius: 50%;
+				border: 1.5px solid var(--accent);
+				background: radial-gradient(circle, rgba(188, 74, 48, 0.14), rgba(188, 74, 48, 0) 70%);
+				box-shadow: 0 0 24px 4px rgba(188, 74, 48, 0.28);
+				transition: opacity 0.2s ease;
+			}
+
+			.cursor-spark {
+				width: 7px;
+				height: 7px;
+				border-radius: 50%;
+				background: #e8a58d;
+				box-shadow: 0 0 10px 1px rgba(232, 165, 141, 0.6);
+				transition: opacity 0.2s ease;
+			}
+
+			@media (max-width: 640px) {
+				body {
+					font-size: 16px;
+				}
+
+				.nav-links {
+					gap: 0.9rem;
+				}
+
+				.nav-links a {
+					font-size: 0.85rem;
+				}
+
+				section {
+					padding: 3.5rem 0;
+				}
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				html {
+					scroll-behavior: auto;
+				}
+
+				.reveal {
+					opacity: 1 !important;
+					transform: none !important;
+				}
+			}
+		</style>
+
+		<script>
+			const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+			if (!prefersReduced) {
+				// Sections fade up as they enter the viewport.
+				const revealTargets = document.querySelectorAll('.card, .hero > *:not(.blob)');
+				if (revealTargets.length) {
+					const io = new IntersectionObserver(
+						(entries) => {
+							for (const entry of entries) {
+								if (entry.isIntersecting) {
+									entry.target.classList.add('in');
+									io.unobserve(entry.target);
+								}
+							}
+						},
+						{ threshold: 0.12 }
+					);
+					revealTargets.forEach((el) => {
+						el.classList.add('reveal');
+						const siblings = Array.from(el.parentElement.children);
+						if (siblings.length > 1) {
+							el.style.transitionDelay = `${Math.min(siblings.indexOf(el) * 80, 320)}ms`;
+						}
+						io.observe(el);
+					});
+				}
+
+				// Scrollspy: mark the section currently in view on the header.
+				const navLinks = Array.from(document.querySelectorAll('.nav-links a[href*="#"]'));
+				const spyTargets = navLinks
+					.map((a) => document.getElementById(a.getAttribute('href').split('#')[1]))
+					.filter(Boolean);
+				if (spyTargets.length) {
+					const spy = new IntersectionObserver(
+						(entries) => {
+							for (const entry of entries) {
+								if (entry.isIntersecting) {
+									const id = entry.target.id;
+									navLinks.forEach((a) =>
+										a.classList.toggle('active', a.getAttribute('href').split('#')[1] === id)
+									);
+								}
+							}
+						},
+						{ rootMargin: '-45% 0px -50% 0px' }
+					);
+					spyTargets.forEach((target) => spy.observe(target));
+				}
+
+				// Mouse follower: glowing dot + trailing ring + soft trail. Only on fine pointers.
+				// All elements are position: fixed with pointer-events: none, so they never
+				// intercept clicks or affect scrolling in any way.
+				if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+					const mk = (cls) => {
+						const el = document.createElement('div');
+						el.className = cls;
+						return el;
+					};
+					const dot = mk('cursor-dot');
+					const ring = mk('cursor-ring');
+					const spark = mk('cursor-spark');
+					const followers = [dot, ring, spark];
+					document.body.append(...followers);
+					const setOpacity = (v) => followers.forEach((el) => (el.style.opacity = v));
+
+					let x = 0;
+					let y = 0;
+					let rx = 0;
+					let ry = 0;
+					let sx = 0;
+					let sy = 0;
+					let scale = 1;
+					let targetScale = 1;
+					let hasMoved = false;
+
+					document.addEventListener('mousemove', (e) => {
+						x = e.clientX;
+						y = e.clientY;
+						if (!hasMoved) {
+							hasMoved = true;
+							setOpacity('1');
+						}
+					});
+					document.addEventListener('mouseover', (e) => {
+						targetScale = e.target.closest('a, button') ? 1.8 : 1;
+					});
+					document.addEventListener('mouseleave', () => setOpacity('0'));
+					document.addEventListener('mouseenter', () => {
+						if (hasMoved) {
+							setOpacity('1');
+						}
+					});
+
+					const loop = () => {
+						rx += (x - rx) * 0.16;
+						ry += (y - ry) * 0.16;
+						sx += (x - sx) * 0.07;
+						sy += (y - sy) * 0.07;
+						scale += (targetScale - scale) * 0.2;
+						dot.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+						ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%) scale(${scale})`;
+						spark.style.transform = `translate(${sx}px, ${sy}px) translate(-50%, -50%)`;
+						requestAnimationFrame(loop);
+					};
+					loop();
+				}
+			}
+		</script>
+	</body>
+</html>
