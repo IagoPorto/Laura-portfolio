@@ -4,9 +4,10 @@ import { site, type Content, type Locale } from '../i18n/content';
 interface Props {
 	locale: Locale;
 	t: Content;
+	noindex?: boolean;
 }
 
-const { locale, t } = Astro.props;
+const { locale, t, noindex = false } = Astro.props;
 const htmlLang = locale === 'es' ? 'es-ES' : 'en-GB';
 
 const origin = Astro.site?.origin ?? '';
@@ -16,8 +17,9 @@ const esAbs = origin + base;
 const enAbs = origin + base + 'en/';
 const esUrl = base;
 const enUrl = base + 'en/';
-const ogImage = esAbs + 'og.svg';
-const ogLocale = locale === 'es' ? 'es_ES' : 'en_US';
+const homeUrl = locale === 'es' ? esUrl : enUrl;
+const ogImage = esAbs + 'og.png';
+const ogLocale = locale === 'es' ? 'es_ES' : 'en_GB';
 
 const person = {
 	'@context': 'https://schema.org',
@@ -50,7 +52,7 @@ const person = {
 		<meta name="theme-color" content="#fffdfa" />
 		<title>{t.meta.title}</title>
 		<meta name="description" content={t.meta.description} />
-		<meta name="robots" content="index, follow" />
+		<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
 
 		<link rel="canonical" href={canonical} />
 		<link rel="alternate" hreflang="es" href={esAbs} />
@@ -64,6 +66,9 @@ const person = {
 		<meta property="og:url" content={canonical} />
 		<meta property="og:locale" content={ogLocale} />
 		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
 		<meta property="og:image:alt" content={t.meta.title} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={t.meta.title} />
@@ -83,15 +88,15 @@ const person = {
 		<a class="skip" href="#main">{locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
 		<header class="site-header">
 			<nav class="nav" aria-label="Main">
-				<a class="brand" href={esUrl} aria-label={site.name} title={site.name}>
+				<a class="brand" href={homeUrl} aria-label={site.name} title={site.name}>
 					<span class="monogram" aria-hidden="true">{site.monogram}</span>
 				</a>
 				<ul class="nav-links">
-					<li><a href={`${base}#about`}>{t.nav.about}</a></li>
-					<li><a href={`${base}#experience`}>{t.nav.experience}</a></li>
-					<li><a href={`${base}#skills`}>{t.nav.skills}</a></li>
-					<li><a href={`${base}#projects`}>{t.nav.projects}</a></li>
-					<li><a href={`${base}#contact`}>{t.nav.contact}</a></li>
+					<li><a href={`${homeUrl}#about`}>{t.nav.about}</a></li>
+					<li><a href={`${homeUrl}#experience`}>{t.nav.experience}</a></li>
+					<li><a href={`${homeUrl}#skills`}>{t.nav.skills}</a></li>
+					<li><a href={`${homeUrl}#projects`}>{t.nav.projects}</a></li>
+					<li><a href={`${homeUrl}#contact`}>{t.nav.contact}</a></li>
 				</ul>
 				<div class="lang">
 					<a class={locale === 'es' ? 'active' : ''} href={esUrl} lang="es" aria-label="Español">ES</a>
@@ -104,8 +109,7 @@ const person = {
 		<slot />
 
 		<footer class="site-footer">
-			<p>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</p>
-			<p class="made-with">{t.footer.madeWith}</p>
+			<p>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</p>			<p class="made-with">{t.footer.madeWith}</p>
 		</footer>
 
 		<style is:global>
@@ -411,16 +415,48 @@ const person = {
 					font-size: 16px;
 				}
 
+				/* Links get their own row under the logo + language switch. */
+				.nav {
+					flex-wrap: wrap;
+					row-gap: 0.5rem;
+					padding: 0.6rem 1.25rem;
+				}
+
+				.lang {
+					margin-left: auto;
+				}
+
 				.nav-links {
-					gap: 0.9rem;
+					order: 3;
+					width: 100%;
+					margin: 0;
+					gap: 0.4rem;
+					justify-content: space-between;
+					overflow-x: auto;
+					scrollbar-width: none;
+					padding-bottom: 6px;
 				}
 
 				.nav-links a {
-					font-size: 0.85rem;
+					/* Scales so all five links fit on one row, down to 320px-wide phones. */
+					font-size: clamp(0.66rem, 3.3vw, 0.85rem);
+					white-space: nowrap;
+				}
+
+				.monogram {
+					width: 36px;
+					height: 36px;
+					border-radius: 10px;
+					font-size: 1rem;
+				}
+
+				main {
+					padding: 0 1rem;
 				}
 
 				section {
 					padding: 3.5rem 0;
+					scroll-margin-top: 7rem;
 				}
 			}
 

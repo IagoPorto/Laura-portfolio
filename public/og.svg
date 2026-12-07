@@ -9,7 +9,7 @@
   <circle cx="180" cy="120" r="220" fill="#f5e3d8" opacity="0.6"/>
   <circle cx="1080" cy="540" r="260" fill="#f8e3d6" opacity="0.6"/>
   <rect x="90" y="160" width="170" height="170" rx="44" fill="#bc4a30"/>
-  <text x="175" y="290" font-family="Georgia, 'Times New Roman', serif" font-size="110" font-weight="600" fill="#fffdfa" text-anchor="middle">L.</text>
+  <text x="175" y="276" font-family="Georgia, 'Times New Roman', serif" font-size="88" font-weight="600" fill="#fffdfa" text-anchor="middle">LB</text>
   <text x="330" y="255" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="600" fill="#2b211c">Laura Blanco Pereiro</text>
   <text x="335" y="315" font-family="'Helvetica Neue', Arial, sans-serif" font-size="34" fill="#bc4a30">Test Engineer · Full Stack Developer</text>
   <text x="335" y="370" font-family="'Helvetica Neue', Arial, sans-serif" font-size="26" fill="#6f625a">Automation, automotive ECUs and web development · Vigo, Spain</text>
