@@ -6,11 +6,10 @@ interface Props {
 }
 
 const { t } = Astro.props;
-const base = import.meta.env.BASE_URL;
 ---
 
 <main id="main">
-	<section id="about" aria-labelledby="hero-name">
+	<section class="intro" aria-labelledby="hero-name">
 		<div class="hero">
 			<div class="blob blob-1" aria-hidden="true"></div>
 			<div class="blob blob-2" aria-hidden="true"></div>
@@ -21,7 +20,7 @@ const base = import.meta.env.BASE_URL;
 			<p class="hero-tagline">{t.hero.tagline}</p>
 			<p class="hero-summary">{t.hero.summary}</p>
 			<div class="hero-cta">
-				<a class="btn btn-primary" href={`${base}#contact`}>{t.hero.ctaContact}</a>
+				<a class="btn btn-primary" href="#contact">{t.hero.ctaContact}</a>
 				<a class="btn btn-ghost" href={site.linkedin} target="_blank" rel="noopener">{t.hero.ctaLinkedin}</a>
 			</div>
 			<div class="hero-meta">
@@ -34,6 +33,13 @@ const base = import.meta.env.BASE_URL;
 					<a href={`mailto:${site.email}`}>{site.email}</a>
 				</span>
 			</div>
+		</div>
+	</section>
+
+	<section id="about" aria-labelledby="about-title">
+		<h2 id="about-title" class="section-title">{t.about.title}</h2>
+		<div class="about-text">
+			{t.about.paragraphs.map((p) => <p>{p}</p>)}
 		</div>
 	</section>
 
@@ -60,7 +66,18 @@ const base = import.meta.env.BASE_URL;
 	<section id="skills" aria-labelledby="skills-title">
 		<h2 id="skills-title" class="section-title">{t.skills.title}</h2>
 		<p class="section-intro">{t.skills.intro}</p>
-		<div class="skill-rows">
+		{/* The animated strip repeats each skill several times, so screen readers get this plain list instead. */}
+		{
+			t.skills.groups.map((group) => (
+				<div class="sr-only">
+					<h3>{group.name}</h3>
+					<ul>
+						{group.items.map((item) => <li>{item}</li>)}
+					</ul>
+				</div>
+			))
+		}
+		<div class="skill-rows" aria-hidden="true">
 			{
 				t.skills.groups.map((group, gi) => (
 					<div class="skill-row">
@@ -69,12 +86,11 @@ const base = import.meta.env.BASE_URL;
 							class="marquee"
 							data-reverse={gi % 2 === 1}
 							style={`--dur: ${30 + gi * 6}s`}
-							tabindex="0"
 						>
 							<div class="marquee-track">
 								{
-									[0, 1].map((rep) => (
-										<ul class="marquee-list" aria-hidden={rep > 0 ? 'true' : undefined}>
+									[0, 1].map(() => (
+										<ul class="marquee-list">
 											{
 												Array.from({ length: 3 }).flatMap(() =>
 													group.items.map((item) => <li class="pill">{item}</li>),
@@ -261,6 +277,21 @@ const base = import.meta.env.BASE_URL;
 		flex: none;
 	}
 
+	/* ---- About ---- */
+	.about-text {
+		max-width: 68ch;
+		color: var(--muted);
+	}
+
+	.about-text p {
+		margin: 0 0 1.1rem;
+	}
+
+	.about-text p:first-child {
+		color: var(--ink);
+		font-size: 1.1rem;
+	}
+
 	/* ---- Bands & cards ---- */
 	.band {
 		background: var(--bg-alt);
@@ -357,8 +388,7 @@ const base = import.meta.env.BASE_URL;
 		animation-direction: reverse;
 	}
 
-	.marquee:hover .marquee-track,
-	.marquee:focus-visible .marquee-track {
+	.marquee:hover .marquee-track {
 		animation-play-state: paused;
 	}
 
@@ -420,7 +450,7 @@ const base = import.meta.env.BASE_URL;
 	/* ---- Projects ---- */
 	.project-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
 		gap: 1.2rem;
 	}
 
@@ -495,6 +525,18 @@ const base = import.meta.env.BASE_URL;
 		color: var(--muted);
 		max-width: 55ch;
 		margin: 1rem auto 2rem;
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
 	}
 
 	@media (max-width: 640px) {

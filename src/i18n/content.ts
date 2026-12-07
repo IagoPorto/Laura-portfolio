@@ -115,7 +115,7 @@ const es: Content = {
 		groups: [
 			{
 				name: 'Testing',
-				items: ['Robot Framework', 'Automatización de pruebas', 'Pruebas manuales', 'Test unitarios', 'CAN · LIN · Ethernet', 'Firewall Protocol', 'Análisis de ECUs'],
+				items: ['Robot Framework', 'Automatización de pruebas', 'Pruebas manuales', 'Tests unitarios', 'CAN · LIN · Ethernet', 'Firewall Protocol', 'Análisis de ECUs'],
 			},
 			{
 				name: 'Desarrollo',
@@ -172,7 +172,7 @@ const es: Content = {
 		linkedin: 'LinkedIn',
 		github: 'GitHub',
 	},
-	footer: { rights: 'Laura Blanco Pereiro. Todos los derechos reservados.', madeWith: 'Hecho con cariño en Vigo.' },
+	footer: { rights: 'Todos los derechos reservados.', madeWith: 'Hecho con cariño en Vigo.' },
 };
 
 const en: Content = {
@@ -294,7 +294,7 @@ const en: Content = {
 		linkedin: 'LinkedIn',
 		github: 'GitHub',
 	},
-	footer: { rights: 'Laura Blanco Pereiro. All rights reserved.', madeWith: 'Made with love in Vigo.' },
+	footer: { rights: 'All rights reserved.', madeWith: 'Made with love in Vigo.' },
 };
 
 export const ui: Record<Locale, Content> = { es, en };
