@@ -21,7 +21,7 @@ const { t } = Astro.props;
 			<p class="hero-summary">{t.hero.summary}</p>
 			<div class="hero-cta">
 				<a class="btn btn-primary" href="#contact">{t.hero.ctaContact}</a>
-				<a class="btn btn-ghost" href={site.linkedin} target="_blank" rel="noopener">{t.hero.ctaLinkedin}</a>
+				<a class="btn btn-ghost" href={site.linkedin} target="_blank" rel="me noopener">{t.hero.ctaLinkedin}</a>
 			</div>
 			<div class="hero-meta">
 				<span class="meta-item">
@@ -52,7 +52,9 @@ const { t } = Astro.props;
 						<header class="job-head">
 							<h3 class="job-position">{job.position}</h3>
 							<p class="job-company">{job.company}</p>
-							<p class="job-period"><time>{job.period}</time></p>
+							<p class="job-period">
+								<time datetime={job.start}>{job.period}</time>
+							</p>
 						</header>
 						<ul class="job-bullets">
 							{job.bullets.map((b) => <li>{b}</li>)}
@@ -133,18 +135,18 @@ const { t } = Astro.props;
 				<h3 class="edu-degree">{t.education.degree}</h3>
 				<p class="edu-school">{t.education.school}</p>
 			</div>
-			<p class="edu-period"><time>{t.education.period}</time></p>
+			<p class="edu-period"><time datetime={t.education.date}>{t.education.period}</time></p>
 		</div>
 	</section>
 
 	<section id="contact" class="band contact" aria-labelledby="contact-title">
 		<h2 id="contact-title" class="section-title">{t.contact.title}</h2>
 		<p class="contact-text">{t.contact.text}</p>
-		<div class="hero-cta">
+		<address class="hero-cta">
 			<a class="btn btn-primary" href={`mailto:${site.email}`}>{t.contact.email}</a>
-			<a class="btn btn-ghost" href={site.linkedin} target="_blank" rel="noopener">{t.contact.linkedin}</a>
-			<a class="btn btn-ghost" href={site.github} target="_blank" rel="noopener">{t.contact.github}</a>
-		</div>
+			<a class="btn btn-ghost" href={site.linkedin} target="_blank" rel="me noopener">{t.contact.linkedin}</a>
+			<a class="btn btn-ghost" href={site.github} target="_blank" rel="me noopener">{t.contact.github}</a>
+		</address>
 	</section>
 </main>
 
@@ -519,6 +521,11 @@ const { t } = Astro.props;
 		border-radius: 2px;
 		background: var(--accent);
 		margin: 0.8rem auto 0;
+	}
+
+	/* <address> is italic by default */
+	address.hero-cta {
+		font-style: normal;
 	}
 
 	.contact-text {

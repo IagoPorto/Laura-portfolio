@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 import { site, type Content, type Locale } from '../i18n/content';
 
 interface Props {
@@ -22,8 +23,8 @@ const ogImage = esAbs + 'og.png';
 const ogLocale = locale === 'es' ? 'es_ES' : 'en_GB';
 
 const person = {
-	'@context': 'https://schema.org',
 	'@type': 'Person',
+	'@id': `${esAbs}#person`,
 	name: site.name,
 	jobTitle: site.role,
 	description: t.meta.jsonLd,
@@ -37,8 +38,34 @@ const person = {
 		addressRegion: 'Galicia',
 		addressCountry: 'ES',
 	},
-	alumniOf: 'Universidade de Vigo',
-	knowsAbout: ['React', 'TypeScript', 'Python', 'Django', 'Robot Framework', 'Test automation'],
+	// schema.org "Role" pattern: each job wraps the organization with its title and dates.
+	worksFor: t.experience.roles.map((job) => ({
+		'@type': 'EmployeeRole',
+		roleName: job.position,
+		startDate: job.start,
+		...(job.end ? { endDate: job.end } : {}),
+		worksFor: { '@type': 'Organization', name: job.company },
+	})),
+	alumniOf: {
+		'@type': 'EducationalOrganization',
+		name: t.education.school,
+	},
+	hasCredential: {
+		'@type': 'EducationalOccupationalCredential',
+		name: t.education.degree,
+		credentialCategory: 'degree',
+		dateCreated: t.education.date,
+	},
+	knowsAbout: t.skills.groups.flatMap((group) => group.items),
+};
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@type': 'ProfilePage',
+	url: canonical,
+	inLanguage: htmlLang,
+	name: t.meta.title,
+	description: t.meta.description,
+	mainEntity: person,
 };
 ---
 
@@ -58,6 +85,7 @@ const person = {
 		<link rel="alternate" hreflang="es" href={esAbs} />
 		<link rel="alternate" hreflang="en" href={enAbs} />
 		<link rel="alternate" hreflang="x-default" href={esAbs} />
+		<link rel="alternate" type="text/markdown" href={`${base}llms.txt`} title="Plain-text profile for AI agents" />
 
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content={site.name} />
@@ -75,20 +103,16 @@ const person = {
 		<meta name="twitter:description" content={t.meta.description} />
 		<meta name="twitter:image" content={ogImage} />
 
-		<script type="application/ld+json" set:html={JSON.stringify(person)}></script>
+		<script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
 
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Karla:wght@400;500;600&display=swap"
-			rel="stylesheet"
-		/>
+		<Font cssVariable="--font-fraunces" preload={[{ style: 'normal' }]} />
+		<Font cssVariable="--font-karla" preload={[{ style: 'normal' }]} />
 	</head>
 	<body>
 		<a class="skip" href="#main">{locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
 		<header class="site-header">
-			<nav class="nav" aria-label="Main">
-				<a class="brand" href={homeUrl} aria-label={site.name} title={site.name}>
+			<nav class="nav" aria-label={locale === 'es' ? 'Principal' : 'Main'}>
+				<a class="brand" href={homeUrl} aria-label={`${site.monogram} · ${site.name}`} title={site.name}>
 					<span class="monogram" aria-hidden="true">{site.monogram}</span>
 				</a>
 				<ul class="nav-links">
@@ -99,9 +123,9 @@ const person = {
 					<li><a href={`${homeUrl}#contact`}>{t.nav.contact}</a></li>
 				</ul>
 				<div class="lang">
-					<a class={locale === 'es' ? 'active' : ''} href={esUrl} lang="es" aria-label="Español">ES</a>
+					<a class={locale === 'es' ? 'active' : ''} href={esUrl} lang="es" hreflang="es" aria-label="ES · Español">ES</a>
 					<span class="lang-sep" aria-hidden="true">/</span>
-					<a class={locale === 'en' ? 'active' : ''} href={enUrl} lang="en" aria-label="English">EN</a>
+					<a class={locale === 'en' ? 'active' : ''} href={enUrl} lang="en" hreflang="en" aria-label="EN · English">EN</a>
 				</div>
 			</nav>
 		</header>
@@ -122,8 +146,8 @@ const person = {
 				--accent-deep: #a3442f;
 				--accent-soft: #f5e3d8;
 				--line: #ece1d8;
-				--serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-				--sans: 'Karla', system-ui, -apple-system, 'Segoe UI', sans-serif;
+				--serif: var(--font-fraunces);
+				--sans: var(--font-karla);
 				--shadow: 0 10px 30px -18px rgba(188, 74, 48, 0.35);
 			}
 
@@ -324,8 +348,15 @@ const person = {
 
 			.reveal {
 				opacity: 0;
-				transform: translateY(26px);
-				transition: opacity 0.7s ease, transform 0.7s ease;
+				transform: translateY(20px);
+				transition: opacity 0.5s ease, transform 0.5s ease;
+			}
+
+			.static *,
+			.static *::before,
+			.static *::after {
+				animation: none !important;
+				transition: none !important;
 			}
 
 			.reveal.in {
@@ -474,10 +505,20 @@ const person = {
 
 		<script>
 			const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			// Browser automation (AI agents, test runners, crawlers that render JS) sets navigator.webdriver.
+			// They read the page from screenshots taken right after scrolling, so motion only gets in the way:
+			// show everything at once and keep the skills strip still.
+			const automated = navigator.webdriver === true;
+			if (automated) {
+				document.documentElement.classList.add('static');
+			}
 
-			if (!prefersReduced) {
-				// Sections fade up as they enter the viewport.
-				const revealTargets = document.querySelectorAll('.card, .hero > *:not(.blob)');
+			if (!prefersReduced && !automated) {
+				// Cards below the fold fade up as they enter the viewport. Content already on screen
+				// (the hero) is never hidden, so it paints immediately.
+				const revealTargets = Array.from(document.querySelectorAll('.card')).filter(
+					(el) => el.getBoundingClientRect().top > window.innerHeight
+				);
 				if (revealTargets.length) {
 					const io = new IntersectionObserver(
 						(entries) => {
@@ -492,7 +533,7 @@ const person = {
 					);
 					revealTargets.forEach((el) => {
 						el.classList.add('reveal');
-						const siblings = Array.from(el.parentElement.children);
+						const siblings = Array.from(el.parentElement?.children ?? []);
 						if (siblings.length > 1) {
 							el.style.transitionDelay = `${Math.min(siblings.indexOf(el) * 80, 320)}ms`;
 						}

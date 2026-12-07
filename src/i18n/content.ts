@@ -19,6 +19,9 @@ export interface Job {
 	company: string;
 	position: string;
 	period: string;
+	/** Machine-readable dates (YYYY-MM) for <time datetime> and structured data. No end = current role. */
+	start: string;
+	end?: string;
 	bullets: string[];
 }
 
@@ -48,7 +51,7 @@ export interface Content {
 	experience: { title: string; roles: Job[] };
 	skills: { title: string; intro: string; groups: SkillGroup[] };
 	projects: { title: string; intro: string; items: Project[] };
-	education: { title: string; degree: string; school: string; period: string };
+	education: { title: string; degree: string; school: string; period: string; date: string };
 	contact: { title: string; text: string; email: string; linkedin: string; github: string };
 	footer: { rights: string; madeWith: string };
 }
@@ -85,6 +88,7 @@ const es: Content = {
 				company: 'Technica Engineering Spain',
 				position: 'Test Engineer',
 				period: 'Enero 2024 — Actualidad',
+				start: '2024-01',
 				bullets: [
 					'Automatización de flujos de prueba con Robot Framework y Python, mejorando la cobertura de testing y reduciendo los tiempos de validación manual.',
 					'Detección y análisis de anomalías funcionales en ECUs utilizadas por fabricantes líderes del sector automotriz.',
@@ -99,6 +103,8 @@ const es: Content = {
 				company: 'Technica Engineering Spain',
 				position: 'Prácticas — Desarrolladora Full Stack',
 				period: 'Julio 2023 — Diciembre 2023',
+				start: '2023-07',
+				end: '2023-12',
 				bullets: [
 					'Desarrollo de un webserver para la gestión de dispositivos hardware de la empresa y diseño de su arquitectura.',
 					'Implementación de una API con Python y Django.',
@@ -164,6 +170,7 @@ const es: Content = {
 		degree: 'Ingeniería de Telecomunicaciones — mención Telemática',
 		school: 'Universidade de Vigo',
 		period: 'Julio 2024',
+		date: '2024-07',
 	},
 	contact: {
 		title: 'Hablemos',
@@ -207,6 +214,7 @@ const en: Content = {
 				company: 'Technica Engineering Spain',
 				position: 'Test Engineer',
 				period: 'January 2024 — Present',
+				start: '2024-01',
 				bullets: [
 					'Automated test flows with Robot Framework and Python, improving test coverage and cutting manual validation time.',
 					'Detected and analysed functional anomalies in ECUs used by leading automotive manufacturers.',
@@ -221,6 +229,8 @@ const en: Content = {
 				company: 'Technica Engineering Spain',
 				position: 'Internship — Full Stack Developer',
 				period: 'July 2023 — December 2023',
+				start: '2023-07',
+				end: '2023-12',
 				bullets: [
 					'Built a web server for managing the company\'s hardware devices and designed its architecture.',
 					'Implemented an API with Python and Django.',
@@ -286,6 +296,7 @@ const en: Content = {
 		degree: 'Telecommunications Engineering — Telematics track',
 		school: 'Universidade de Vigo',
 		period: 'July 2024',
+		date: '2024-07',
 	},
 	contact: {
 		title: 'Let\'s talk',
