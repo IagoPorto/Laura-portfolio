@@ -6,6 +6,11 @@ export const site = {
 	email: 'laura.blanco.pereiro@gmail.com',
 	linkedin: 'https://www.linkedin.com/in/laurablancopereiro',
 	github: 'https://github.com/LauraBlancoPereiro',
+	/**
+	 * Optional portrait. Put the image in public/ (e.g. public/laura.jpg, square, at least 480×480)
+	 * and set photo: 'laura.jpg'. When empty, the hero shows the facts card without a photo.
+	 */
+	photo: '',
 };
 
 export type Locale = 'es' | 'en';
@@ -46,9 +51,13 @@ export interface Content {
 		summary: string;
 		ctaContact: string;
 		ctaLinkedin: string;
+		/** Labels for the quick-facts card next to the hero. */
+		facts: { now: string; since: string; focus: string; studied: string };
+		/** Tools shown in the quick-facts card: picked from the skills list. */
+		focus: string[];
 	};
 	about: { title: string; paragraphs: string[] };
-	experience: { title: string; roles: Job[] };
+	experience: { title: string; showMore: string; roles: Job[] };
 	skills: { title: string; intro: string; groups: SkillGroup[] };
 	projects: { title: string; intro: string; items: Project[] };
 	education: { title: string; degree: string; school: string; period: string; date: string };
@@ -72,6 +81,8 @@ const es: Content = {
 			'Más de tres años en el sector tecnológico: empecé como desarrolladora Full Stack y hoy automatizo pruebas y detecto anomalías en sistemas de automoción para grandes fabricantes europeos.',
 		ctaContact: 'Hablemos',
 		ctaLinkedin: 'Ver LinkedIn',
+		facts: { now: 'Ahora', since: 'desde', focus: 'Día a día', studied: 'Formación' },
+		focus: ['Robot Framework', 'Python', 'CAN · LIN · Ethernet'],
 	},
 	about: {
 		title: 'Sobre mí',
@@ -83,6 +94,7 @@ const es: Content = {
 	},
 	experience: {
 		title: 'Experiencia',
+		showMore: 'Ver {n} más',
 		roles: [
 			{
 				company: 'Technica Engineering Spain',
@@ -120,7 +132,7 @@ const es: Content = {
 		intro: 'El conjunto de herramientas con el que trabajo cada día.',
 		groups: [
 			{
-				name: 'Testing',
+				name: 'Testing y automoción',
 				items: ['Robot Framework', 'Automatización de pruebas', 'Pruebas manuales', 'Tests unitarios', 'CAN · LIN · Ethernet', 'Firewall Protocol', 'Análisis de ECUs'],
 			},
 			{
@@ -139,9 +151,11 @@ const es: Content = {
 					'DDD',
 					'Git',
 					'Active Directory · LDAP',
-					'Scrum',
-					'Comunicación con cliente',
 				],
+			},
+			{
+				name: 'Forma de trabajar',
+				items: ['Scrum', 'Comunicación con cliente', 'Soporte técnico', 'IA y agentes en testing'],
 			},
 		],
 	},
@@ -198,6 +212,8 @@ const en: Content = {
 			'Three-plus years in tech: I started as a Full Stack developer and today I automate tests and detect anomalies in automotive systems for major European manufacturers.',
 		ctaContact: 'Get in touch',
 		ctaLinkedin: 'View LinkedIn',
+		facts: { now: 'Now', since: 'since', focus: 'Day to day', studied: 'Education' },
+		focus: ['Robot Framework', 'Python', 'CAN · LIN · Ethernet'],
 	},
 	about: {
 		title: 'About me',
@@ -209,6 +225,7 @@ const en: Content = {
 	},
 	experience: {
 		title: 'Experience',
+		showMore: 'Show {n} more',
 		roles: [
 			{
 				company: 'Technica Engineering Spain',
@@ -246,7 +263,7 @@ const en: Content = {
 		intro: 'The toolbox I work with every day.',
 		groups: [
 			{
-				name: 'Testing',
+				name: 'Testing & automotive',
 				items: ['Robot Framework', 'Test automation', 'Manual testing', 'Unit tests', 'CAN · LIN · Ethernet', 'Firewall Protocol', 'ECU analysis'],
 			},
 			{
@@ -265,9 +282,11 @@ const en: Content = {
 					'DDD',
 					'Git',
 					'Active Directory · LDAP',
-					'Scrum',
-					'Client communication',
 				],
+			},
+			{
+				name: 'Ways of working',
+				items: ['Scrum', 'Client communication', 'Technical support', 'AI & agents in testing'],
 			},
 		],
 	},
