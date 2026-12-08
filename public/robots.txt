@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://iagoporto.github.io/Laura-portfolio/sitemap-index.xml
+Sitemap: https://laurablancopereiro.com/sitemap-index.xml

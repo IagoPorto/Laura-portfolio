@@ -4,8 +4,8 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://iagoporto.github.io',
-	base: '/Laura-portfolio/',
+	site: 'https://laurablancopereiro.com',
+	base: '/',
 	// The CSS is only a few KB: inlining it removes two render-blocking requests.
 	build: {
 		inlineStylesheets: 'always',

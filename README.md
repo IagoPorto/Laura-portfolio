@@ -53,6 +53,6 @@ Para cambiar colores o tipografía: las variables CSS están al principio del bl
 
 1. En GitHub, ve a **Settings → Pages → Build and deployment**, elige *Source: GitHub Actions*.
 2. El workflow ya está en `.github/workflows/deploy.yml` y se ejecuta solo con cada `push` a `main`.
-3. El sitio queda en: `https://iagoporto.github.io/Laura-portfolio/`
+3. El sitio queda en: `https://laurablancopereiro.com` (dominio propio, configurado en **Settings → Pages → Custom domain**; el DNS está en Cloudflare).
 
 > El repositorio debe ser **público** para que GitHub Pages sirva el sitio. Cuando estés lista para hacerlo público, comprueba antes que `Profile.pdf` sigue ignorado (`.gitignore`).
