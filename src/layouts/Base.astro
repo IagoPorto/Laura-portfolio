@@ -605,5 +605,16 @@ const structuredData = {
 				}
 			}
 		</script>
+		{
+			// Cloudflare Web Analytics: production builds only, so local dev visits are not counted.
+			import.meta.env.PROD && site.analyticsToken && (
+				<script
+					is:inline
+					type="module"
+					src="https://static.cloudflareinsights.com/beacon.min.js"
+					data-cf-beacon={JSON.stringify({ token: site.analyticsToken })}
+				></script>
+			)
+		}
 	</body>
 </html>
