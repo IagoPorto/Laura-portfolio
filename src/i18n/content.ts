@@ -3,7 +3,7 @@ export const site = {
 	monogram: 'LB',
 	role: 'Test Engineer',
 	location: 'Vigo, Galicia, España',
-	email: 'laura.blanco.pereiro@gmail.com',
+	email: 'hola@laurablancopereiro.com',
 	linkedin: 'https://www.linkedin.com/in/laurablancopereiro',
 	github: 'https://github.com/LauraBlancoPereiro',
 	/**
