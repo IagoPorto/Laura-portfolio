@@ -11,6 +11,12 @@ export const site = {
 	 * and set photo: 'laura.jpg'. When empty, the hero shows the facts card without a photo.
 	 */
 	photo: '',
+	/**
+	 * Cloudflare Web Analytics token (Cloudflare → Analytics & Logs → Web Analytics → the site's JS snippet).
+	 * It is public by design: it ends up in the page HTML. When empty, no analytics script is loaded.
+	 * Cookieless, so no cookie banner is needed.
+	 */
+	analyticsToken: 'fd6bb1b03145487a8e9830544644245f',
 };
 
 export type Locale = 'es' | 'en';
