@@ -4,6 +4,10 @@ Profile.pdf
 # personal task list (not published)
 todo.md
 
+# brand asset generator: intermediate SVGs and its Python venv
+scripts/brand/out/
+.venv-brand/
+
 # build output
 dist/
 # generated types

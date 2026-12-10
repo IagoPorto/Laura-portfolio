@@ -49,6 +49,21 @@ Abre `src/i18n/content.ts`. Cada campo existe en `es` y en `en`; edita los texto
 
 Para cambiar colores o tipografía: las variables CSS están al principio del bloque `<style is:global>` en `src/layouts/Base.astro` (`--accent`, `--bg`, etc.).
 
+## Logo, favicons y tarjetas para redes
+
+Todo sale de `scripts/brand/generate.py`, que convierte el texto en trazos con las fuentes de la web (Fraunces y Karla), así que se ve igual en cualquier dispositivo. Genera en `public/`:
+
+- `favicon.svg`, `favicon.ico` (16/32/48), `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (los usa `site.webmanifest`)
+- `og-es.png` y `og-en.png`: tarjetas de 1200×630 para LinkedIn, X/Twitter, WhatsApp… (cada idioma usa la suya)
+
+Si cambia el cargo o la frase de la tarjeta, edita `CARDS` en el script y regenera:
+
+```bash
+npm run build
+python3 -m venv .venv-brand && .venv-brand/bin/pip install fonttools brotli uharfbuzz
+.venv-brand/bin/python scripts/brand/generate.py
+```
+
 ## Deploy a GitHub Pages
 
 1. En GitHub, ve a **Settings → Pages → Build and deployment**, elige *Source: GitHub Actions*.
