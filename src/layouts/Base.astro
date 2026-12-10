@@ -19,7 +19,8 @@ const enAbs = origin + base + 'en/';
 const esUrl = base;
 const enUrl = base + 'en/';
 const homeUrl = locale === 'es' ? esUrl : enUrl;
-const ogImage = esAbs + 'og.png';
+// Localized social card (scripts/brand/generate.py builds both).
+const ogImage = `${esAbs}og-${locale}.png`;
 const ogLocale = locale === 'es' ? 'es_ES' : 'en_GB';
 
 const person = {
@@ -75,7 +76,10 @@ const structuredData = {
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
+		<link rel="icon" href={`${base}favicon.ico`} sizes="32x32" />
 		<link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+		<link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+		<link rel="manifest" href={`${base}site.webmanifest`} />
 		<meta name="theme-color" content="#fffdfa" />
 		<title>{t.meta.title}</title>
 		<meta name="description" content={t.meta.description} />
@@ -97,11 +101,12 @@ const structuredData = {
 		<meta property="og:image:type" content="image/png" />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content={t.meta.title} />
+		<meta property="og:image:alt" content={t.meta.cardAlt} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={t.meta.title} />
 		<meta name="twitter:description" content={t.meta.description} />
 		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image:alt" content={t.meta.cardAlt} />
 
 		<script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
 

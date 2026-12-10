@@ -48,6 +48,8 @@ export interface Content {
 		title: string;
 		description: string;
 		jsonLd: string;
+		/** Alt text of the social card image (public/og-<lang>.png). */
+		cardAlt: string;
 	};
 	nav: { about: string; experience: string; skills: string; projects: string; contact: string };
 	hero: {
@@ -77,6 +79,8 @@ const es: Content = {
 		description:
 			'Test Engineer en Vigo: automatización de pruebas con Robot Framework y Python, análisis de anomalías en ECUs de automoción y desarrollo Full Stack (React, Django, Vue).',
 		jsonLd: 'Ingeniera de Telecomunicaciones, Test Engineer y desarrolladora Full Stack afincada en Vigo.',
+		cardAlt:
+			'Tarjeta de Laura Blanco Pereiro: Test Engineer y desarrolladora Full Stack. Automatización de pruebas, ECUs de automoción y desarrollo web. Vigo, España.',
 	},
 	nav: { about: 'Sobre mí', experience: 'Experiencia', skills: 'Habilidades', projects: 'Proyectos', contact: 'Contacto' },
 	hero: {
@@ -208,6 +212,8 @@ const en: Content = {
 		description:
 			'Test Engineer with 3+ years in tech: test automation with Robot Framework and Python, anomaly detection in automotive ECUs, and Full Stack development (Django, Vue.js, React). Based in Vigo, Spain.',
 		jsonLd: 'Telecommunications engineer, Test Engineer and Full Stack developer based in Vigo.',
+		cardAlt:
+			'Card for Laura Blanco Pereiro: Test Engineer and Full Stack Developer. Test automation, automotive ECUs and web development. Vigo, Spain.',
 	},
 	nav: { about: 'About', experience: 'Experience', skills: 'Skills', projects: 'Projects', contact: 'Contact' },
 	hero: {
