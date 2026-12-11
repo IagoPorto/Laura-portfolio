@@ -1,24 +1,33 @@
 ---
 import { Font } from 'astro:assets';
-import { site, type Content, type Locale } from '../i18n/content';
+import { site, certificatePath, type Content, type Locale } from '../i18n/content';
 
 interface Props {
 	locale: Locale;
 	t: Content;
 	noindex?: boolean;
+	/** Same page in each language (paths with base). Defaults to the two home pages. */
+	alternates?: { es: string; en: string };
+	/** Overrides for pages other than the home page. */
+	title?: string;
+	description?: string;
+	pageType?: 'ProfilePage' | 'WebPage';
 }
 
-const { locale, t, noindex = false } = Astro.props;
+const { locale, t, noindex = false, alternates, title, description, pageType = 'ProfilePage' } = Astro.props;
+const pageTitle = title ?? t.meta.title;
+const pageDescription = description ?? t.meta.description;
 const htmlLang = locale === 'es' ? 'es-ES' : 'en-GB';
 
 const origin = Astro.site?.origin ?? '';
 const base = import.meta.env.BASE_URL;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const esAbs = origin + base;
-const enAbs = origin + base + 'en/';
 const esUrl = base;
 const enUrl = base + 'en/';
 const homeUrl = locale === 'es' ? esUrl : enUrl;
+const altEs = alternates?.es ?? esUrl;
+const altEn = alternates?.en ?? enUrl;
 // Localized social card (scripts/brand/generate.py builds both).
 const ogImage = `${esAbs}og-${locale}.png`;
 const ogLocale = locale === 'es' ? 'es_ES' : 'en_GB';
@@ -64,7 +73,7 @@ const person = {
 			credentialCategory: 'certification',
 			identifier: cert.id,
 			dateCreated: cert.date,
-			url: cert.url,
+			url: origin + certificatePath(locale, cert.slug),
 			recognizedBy: { '@type': 'Organization', name: 'ISTQB® — International Software Testing Qualifications Board', url: 'https://www.istqb.org' },
 		})),
 	],
@@ -72,11 +81,11 @@ const person = {
 };
 const structuredData = {
 	'@context': 'https://schema.org',
-	'@type': 'ProfilePage',
+	'@type': pageType,
 	url: canonical,
 	inLanguage: htmlLang,
-	name: t.meta.title,
-	description: t.meta.description,
+	name: pageTitle,
+	description: pageDescription,
 	mainEntity: person,
 };
 ---
@@ -92,20 +101,20 @@ const structuredData = {
 		<link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
 		<link rel="manifest" href={`${base}site.webmanifest`} />
 		<meta name="theme-color" content="#fffdfa" />
-		<title>{t.meta.title}</title>
-		<meta name="description" content={t.meta.description} />
+		<title>{pageTitle}</title>
+		<meta name="description" content={pageDescription} />
 		<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
 
 		<link rel="canonical" href={canonical} />
-		<link rel="alternate" hreflang="es" href={esAbs} />
-		<link rel="alternate" hreflang="en" href={enAbs} />
-		<link rel="alternate" hreflang="x-default" href={esAbs} />
+		<link rel="alternate" hreflang="es" href={origin + altEs} />
+		<link rel="alternate" hreflang="en" href={origin + altEn} />
+		<link rel="alternate" hreflang="x-default" href={origin + altEs} />
 		<link rel="alternate" type="text/markdown" href={`${base}llms.txt`} title="Plain-text profile for AI agents" />
 
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content={site.name} />
-		<meta property="og:title" content={t.meta.title} />
-		<meta property="og:description" content={t.meta.description} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={pageDescription} />
 		<meta property="og:url" content={canonical} />
 		<meta property="og:locale" content={ogLocale} />
 		<meta property="og:image" content={ogImage} />
@@ -114,8 +123,8 @@ const structuredData = {
 		<meta property="og:image:height" content="630" />
 		<meta property="og:image:alt" content={t.meta.cardAlt} />
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={t.meta.title} />
-		<meta name="twitter:description" content={t.meta.description} />
+		<meta name="twitter:title" content={pageTitle} />
+		<meta name="twitter:description" content={pageDescription} />
 		<meta name="twitter:image" content={ogImage} />
 		<meta name="twitter:image:alt" content={t.meta.cardAlt} />
 
@@ -139,9 +148,9 @@ const structuredData = {
 					<li><a href={`${homeUrl}#contact`}>{t.nav.contact}</a></li>
 				</ul>
 				<div class="lang">
-					<a class={locale === 'es' ? 'active' : ''} href={esUrl} lang="es" hreflang="es" aria-label="ES · Español">ES</a>
+					<a class={locale === 'es' ? 'active' : ''} href={altEs} lang="es" hreflang="es" aria-label="ES · Español">ES</a>
 					<span class="lang-sep" aria-hidden="true">/</span>
-					<a class={locale === 'en' ? 'active' : ''} href={enUrl} lang="en" hreflang="en" aria-label="EN · English">EN</a>
+					<a class={locale === 'en' ? 'active' : ''} href={altEn} lang="en" hreflang="en" aria-label="EN · English">EN</a>
 				</div>
 			</nav>
 		</header>

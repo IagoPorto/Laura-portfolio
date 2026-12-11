@@ -46,9 +46,19 @@ export interface Certification {
 	period: string;
 	date: string;
 	id: string;
-	/** Public copy of the certificate, so anyone can check it. */
+	/** Original PDF (kept as a secondary link: some phones download PDFs instead of showing them). */
 	url: string;
+	/** URL part of the certificate page: /certificados/<slug>/ and /en/certificates/<slug>/. */
+	slug: string;
+	/** Rendered image of the certificate in public/certificates/ (<image>-900.webp, <image>-1600.webp). */
+	image: string;
+	/** What the certificate image says, for screen readers and search engines. */
+	imageAlt: string;
 }
+
+/** Path of a certificate page, base included (e.g. /certificados/istqb-ctfl/). */
+export const certificatePath = (locale: Locale, slug: string) =>
+	`${import.meta.env.BASE_URL}${locale === 'es' ? 'certificados' : 'en/certificates'}/${slug}/`;
 
 export interface Project {
 	name: string;
@@ -83,7 +93,15 @@ export interface Content {
 	skills: { title: string; intro: string; groups: SkillGroup[] };
 	projects: { title: string; intro: string; items: Project[] };
 	education: { title: string; degree: string; school: string; period: string; date: string };
-	certifications: { title: string; numberLabel: string; view: string; items: Certification[] };
+	certifications: {
+		title: string;
+		numberLabel: string;
+		view: string;
+		back: string;
+		pdf: string;
+		zoom: string;
+		items: Certification[];
+	};
 	contact: { title: string; text: string; email: string; linkedin: string; github: string };
 	footer: { rights: string; madeWith: string };
 }
@@ -214,7 +232,10 @@ const es: Content = {
 	certifications: {
 		title: 'Certificación',
 		numberLabel: 'Nº de certificado',
-		view: 'Ver certificado (PDF)',
+		view: 'Ver certificado',
+		back: 'Volver al portfolio',
+		pdf: 'Abrir el PDF original',
+		zoom: 'Ver a tamaño completo',
 		items: [
 			{
 				name: 'ISTQB® Certified Tester, Foundation Level (v4.0)',
@@ -224,6 +245,9 @@ const es: Content = {
 				date: '2026-08',
 				id: '26-CTFL 4-281186-12',
 				url: 'https://laurablancopereiro.github.io/Certificates/26-CTFL%204-281186-12.pdf',
+				slug: 'istqb-ctfl',
+				image: 'certificates/istqb-ctfl',
+				imageAlt: 'Certificado: ISTQB® Certified Tester, Foundation Level (v4.0), aprobado el 23/08/2026 por Laura Blanco Pereiro. Certificado Nº 26-CTFL 4-281186-12. Cubre fundamentos del testing, testing a lo largo del ciclo de vida del software, testing estático, análisis y diseño de pruebas, gestión de las actividades de prueba y herramientas de prueba. Emitido por iSQI GmbH, firmado por Erika Goericke, CEO. Incluye un código QR de verificación de autenticidad.',
 			},
 		],
 	},
@@ -363,7 +387,10 @@ const en: Content = {
 	certifications: {
 		title: 'Certification',
 		numberLabel: 'Certificate no.',
-		view: 'View certificate (PDF)',
+		view: 'View certificate',
+		back: 'Back to portfolio',
+		pdf: 'Open the original PDF',
+		zoom: 'View full size',
 		items: [
 			{
 				name: 'ISTQB® Certified Tester, Foundation Level (v4.0)',
@@ -373,6 +400,9 @@ const en: Content = {
 				date: '2026-08',
 				id: '26-CTFL 4-281186-12',
 				url: 'https://laurablancopereiro.github.io/Certificates/26-CTFL%204-281186-12.pdf',
+				slug: 'istqb-ctfl',
+				image: 'certificates/istqb-ctfl',
+				imageAlt: 'Certificate: ISTQB® Certified Tester, Foundation Level (v4.0), successfully passed on 23/08/2026 by Laura Blanco Pereiro. Certificate No. 26-CTFL 4-281186-12. Covers the fundamentals of testing, testing throughout the software development lifecycle, static testing, test analysis and design, managing the test activities and test tools. Issued by iSQI GmbH, signed by Erika Goericke, CEO. Includes an authenticity-check QR code.',
 			},
 		],
 	},
