@@ -36,6 +36,20 @@ export interface Job {
 	bullets: string[];
 }
 
+export interface Certification {
+	/** Full official name, as on the certificate. */
+	name: string;
+	/** Short form for tight spaces (hero facts card). */
+	short: string;
+	issuer: string;
+	/** Human-readable date in the page language, plus YYYY-MM for <time> and structured data. */
+	period: string;
+	date: string;
+	id: string;
+	/** Public copy of the certificate, so anyone can check it. */
+	url: string;
+}
+
 export interface Project {
 	name: string;
 	kind: string;
@@ -60,7 +74,7 @@ export interface Content {
 		ctaContact: string;
 		ctaLinkedin: string;
 		/** Labels for the quick-facts card next to the hero. */
-		facts: { now: string; since: string; focus: string; studied: string };
+		facts: { now: string; since: string; focus: string; studied: string; certified: string };
 		/** Tools shown in the quick-facts card: picked from the skills list. */
 		focus: string[];
 	};
@@ -69,6 +83,7 @@ export interface Content {
 	skills: { title: string; intro: string; groups: SkillGroup[] };
 	projects: { title: string; intro: string; items: Project[] };
 	education: { title: string; degree: string; school: string; period: string; date: string };
+	certifications: { title: string; numberLabel: string; view: string; items: Certification[] };
 	contact: { title: string; text: string; email: string; linkedin: string; github: string };
 	footer: { rights: string; madeWith: string };
 }
@@ -91,7 +106,7 @@ const es: Content = {
 			'Más de tres años en el sector tecnológico: empecé como desarrolladora Full Stack y hoy automatizo pruebas y detecto anomalías en sistemas de automoción para grandes fabricantes europeos.',
 		ctaContact: 'Hablemos',
 		ctaLinkedin: 'Ver LinkedIn',
-		facts: { now: 'Ahora', since: 'desde', focus: 'Día a día', studied: 'Formación' },
+		facts: { now: 'Ahora', since: 'desde', focus: 'Día a día', studied: 'Formación', certified: 'Certificación' },
 		focus: ['Robot Framework', 'Python', 'CAN · LIN · Ethernet'],
 	},
 	about: {
@@ -196,6 +211,22 @@ const es: Content = {
 		period: 'Julio 2024',
 		date: '2024-07',
 	},
+	certifications: {
+		title: 'Certificación',
+		numberLabel: 'Nº de certificado',
+		view: 'Ver certificado (PDF)',
+		items: [
+			{
+				name: 'ISTQB® Certified Tester, Foundation Level (v4.0)',
+				short: 'ISTQB® CTFL v4.0',
+				issuer: 'ISTQB® · iSQI GmbH',
+				period: 'Agosto 2026',
+				date: '2026-08',
+				id: '26-CTFL 4-281186-12',
+				url: 'https://laurablancopereiro.github.io/Certificates/26-CTFL%204-281186-12.pdf',
+			},
+		],
+	},
 	contact: {
 		title: 'Hablemos',
 		text: '¿Tienes un proyecto, una oportunidad o simplemente quieres saludar? Escríbeme y hablamos.',
@@ -224,7 +255,7 @@ const en: Content = {
 			'Three-plus years in tech: I started as a Full Stack developer and today I automate tests and detect anomalies in automotive systems for major European manufacturers.',
 		ctaContact: 'Get in touch',
 		ctaLinkedin: 'View LinkedIn',
-		facts: { now: 'Now', since: 'since', focus: 'Day to day', studied: 'Education' },
+		facts: { now: 'Now', since: 'since', focus: 'Day to day', studied: 'Education', certified: 'Certified' },
 		focus: ['Robot Framework', 'Python', 'CAN · LIN · Ethernet'],
 	},
 	about: {
@@ -328,6 +359,22 @@ const en: Content = {
 		school: 'Universidade de Vigo',
 		period: 'July 2024',
 		date: '2024-07',
+	},
+	certifications: {
+		title: 'Certification',
+		numberLabel: 'Certificate no.',
+		view: 'View certificate (PDF)',
+		items: [
+			{
+				name: 'ISTQB® Certified Tester, Foundation Level (v4.0)',
+				short: 'ISTQB® CTFL v4.0',
+				issuer: 'ISTQB® · iSQI GmbH',
+				period: 'August 2026',
+				date: '2026-08',
+				id: '26-CTFL 4-281186-12',
+				url: 'https://laurablancopereiro.github.io/Certificates/26-CTFL%204-281186-12.pdf',
+			},
+		],
 	},
 	contact: {
 		title: 'Let\'s talk',

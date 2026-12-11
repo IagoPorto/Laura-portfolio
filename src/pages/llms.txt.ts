@@ -39,6 +39,12 @@ const section = (t: Content) =>
 		'',
 		`- ${t.education.degree}, ${t.education.school} (${t.education.period})`,
 		'',
+		`## ${t.certifications.title}`,
+		'',
+		...t.certifications.items.map(
+			(c) => `- ${c.name}: ${c.issuer}, ${c.period}. ${t.certifications.numberLabel} ${c.id}. [PDF](${c.url})`,
+		),
+		'',
 	].join('\n');
 
 export const GET: APIRoute = () => {

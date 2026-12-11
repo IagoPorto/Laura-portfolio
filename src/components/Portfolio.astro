@@ -88,6 +88,19 @@ const photoUrl = site.photo ? `${base}${site.photo}` : '';
 							</span>
 						</dd>
 					</div>
+					{
+						t.certifications.items.map((cert) => (
+							<div>
+								<dt>{t.hero.facts.certified}</dt>
+								<dd>
+									<a href="#certifications">{cert.short}</a>
+									<span class="facts-sub">
+										Foundation Level · <time datetime={cert.date}>{cert.date.slice(0, 4)}</time>
+									</span>
+								</dd>
+							</div>
+						))
+					}
 				</dl>
 				<p class="facts-location">
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
@@ -141,13 +154,37 @@ const photoUrl = site.photo ? `${base}${site.photo}` : '';
 			))
 		}
 
-		<div id="education" class="edu card">
-			<div>
-				<p class="edu-label">{t.education.title}</p>
-				<h3 class="edu-degree">{t.education.degree}</h3>
-				<p class="edu-school">{t.education.school}</p>
+		<div class="credentials">
+			<div id="education" class="cred card">
+				<div class="cred-top">
+					<p class="cred-label">{t.education.title}</p>
+					<p class="cred-period"><time datetime={t.education.date}>{t.education.period}</time></p>
+				</div>
+				<h3 class="cred-name">{t.education.degree}</h3>
+				<p class="cred-issuer">{t.education.school}</p>
 			</div>
-			<p class="edu-period"><time datetime={t.education.date}>{t.education.period}</time></p>
+
+			{
+				t.certifications.items.map((cert) => (
+					<div id="certifications" class="cred card">
+						<div class="cred-top">
+							<p class="cred-label">{t.certifications.title}</p>
+							<p class="cred-period">
+								<time datetime={cert.date}>{cert.period}</time>
+							</p>
+						</div>
+						<h3 class="cred-name">{cert.name}</h3>
+						<p class="cred-issuer">{cert.issuer}</p>
+						<p class="cred-id">
+							{t.certifications.numberLabel}: <span>{cert.id}</span>
+						</p>
+						<a class="cred-link" href={cert.url} target="_blank" rel="noopener">
+							{t.certifications.view}
+							<span aria-hidden="true"> ↗</span>
+						</a>
+					</div>
+				))
+			}
 		</div>
 	</section>
 
@@ -518,19 +555,30 @@ const photoUrl = site.photo ? `${base}${site.photo}` : '';
 		display: none;
 	}
 
-	/* ---- Education (inside the experience band) ---- */
-	.edu {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		gap: 1rem;
-		flex-wrap: wrap;
+	/* ---- Education + certification (inside the experience band) ---- */
+	.credentials {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+		gap: 1.2rem;
 		margin-top: 1.2rem;
+	}
+
+	.cred {
+		display: flex;
+		flex-direction: column;
 		scroll-margin-top: 6rem;
 	}
 
-	.edu-label {
-		margin: 0 0 0.3rem;
+	.cred-top {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.cred-label {
+		margin: 0;
 		font-size: 0.75rem;
 		font-weight: 600;
 		text-transform: uppercase;
@@ -538,21 +586,48 @@ const photoUrl = site.photo ? `${base}${site.photo}` : '';
 		color: var(--accent);
 	}
 
-	.edu-degree {
-		font-family: var(--serif);
-		font-size: 1.25rem;
-		margin: 0 0 0.2rem;
+	.cred-period {
+		margin: 0;
+		color: var(--accent);
+		font-weight: 600;
+		font-size: 0.9rem;
+		white-space: nowrap;
 	}
 
-	.edu-school {
+	.cred-name {
+		font-family: var(--serif);
+		font-size: 1.25rem;
+		line-height: 1.3;
+		margin: 0 0 0.3rem;
+	}
+
+	.cred-issuer {
 		margin: 0;
 		color: var(--muted);
 	}
 
-	.edu-period {
-		margin: 0;
-		color: var(--accent);
+	.cred-id {
+		margin: 0.6rem 0 0;
+		color: var(--muted);
+		font-size: 0.85rem;
+	}
+
+	.cred-id span {
+		color: var(--text-soft);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.cred-link {
+		margin-top: auto;
+		padding-top: 1rem;
+		width: fit-content;
 		font-weight: 600;
+		font-size: 0.92rem;
+	}
+
+	.cred-link:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
 	/* ---- Skills ---- */

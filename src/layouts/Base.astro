@@ -51,12 +51,23 @@ const person = {
 		'@type': 'EducationalOrganization',
 		name: t.education.school,
 	},
-	hasCredential: {
-		'@type': 'EducationalOccupationalCredential',
-		name: t.education.degree,
-		credentialCategory: 'degree',
-		dateCreated: t.education.date,
-	},
+	hasCredential: [
+		{
+			'@type': 'EducationalOccupationalCredential',
+			name: t.education.degree,
+			credentialCategory: 'degree',
+			dateCreated: t.education.date,
+		},
+		...t.certifications.items.map((cert) => ({
+			'@type': 'EducationalOccupationalCredential',
+			name: cert.name,
+			credentialCategory: 'certification',
+			identifier: cert.id,
+			dateCreated: cert.date,
+			url: cert.url,
+			recognizedBy: { '@type': 'Organization', name: 'ISTQB® — International Software Testing Qualifications Board', url: 'https://www.istqb.org' },
+		})),
+	],
 	knowsAbout: t.skills.groups.flatMap((group) => group.items),
 };
 const structuredData = {
