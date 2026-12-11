@@ -36,6 +36,30 @@ export interface Job {
 	bullets: string[];
 }
 
+export interface Certification {
+	/** Full official name, as on the certificate. */
+	name: string;
+	/** Short form for tight spaces (hero facts card). */
+	short: string;
+	issuer: string;
+	/** Human-readable date in the page language, plus YYYY-MM for <time> and structured data. */
+	period: string;
+	date: string;
+	id: string;
+	/** Original PDF (kept as a secondary link: some phones download PDFs instead of showing them). */
+	url: string;
+	/** URL part of the certificate page: /certificados/<slug>/ and /en/certificates/<slug>/. */
+	slug: string;
+	/** Rendered image of the certificate in public/certificates/ (<image>-900.webp, <image>-1600.webp). */
+	image: string;
+	/** What the certificate image says, for screen readers and search engines. */
+	imageAlt: string;
+}
+
+/** Path of a certificate page, base included (e.g. /certificados/istqb-ctfl/). */
+export const certificatePath = (locale: Locale, slug: string) =>
+	`${import.meta.env.BASE_URL}${locale === 'es' ? 'certificados' : 'en/certificates'}/${slug}/`;
+
 export interface Project {
 	name: string;
 	kind: string;
@@ -60,7 +84,7 @@ export interface Content {
 		ctaContact: string;
 		ctaLinkedin: string;
 		/** Labels for the quick-facts card next to the hero. */
-		facts: { now: string; since: string; focus: string; studied: string };
+		facts: { now: string; since: string; focus: string; studied: string; certified: string };
 		/** Tools shown in the quick-facts card: picked from the skills list. */
 		focus: string[];
 	};
@@ -69,6 +93,15 @@ export interface Content {
 	skills: { title: string; intro: string; groups: SkillGroup[] };
 	projects: { title: string; intro: string; items: Project[] };
 	education: { title: string; degree: string; school: string; period: string; date: string };
+	certifications: {
+		title: string;
+		numberLabel: string;
+		view: string;
+		back: string;
+		pdf: string;
+		zoom: string;
+		items: Certification[];
+	};
 	contact: { title: string; text: string; email: string; linkedin: string; github: string };
 	footer: { rights: string; madeWith: string };
 }
@@ -91,7 +124,7 @@ const es: Content = {
 			'Más de tres años en el sector tecnológico: empecé como desarrolladora Full Stack y hoy automatizo pruebas y detecto anomalías en sistemas de automoción para grandes fabricantes europeos.',
 		ctaContact: 'Hablemos',
 		ctaLinkedin: 'Ver LinkedIn',
-		facts: { now: 'Ahora', since: 'desde', focus: 'Día a día', studied: 'Formación' },
+		facts: { now: 'Ahora', since: 'desde', focus: 'Día a día', studied: 'Formación', certified: 'Certificación' },
 		focus: ['Robot Framework', 'Python', 'CAN · LIN · Ethernet'],
 	},
 	about: {
@@ -196,6 +229,28 @@ const es: Content = {
 		period: 'Julio 2024',
 		date: '2024-07',
 	},
+	certifications: {
+		title: 'Certificación',
+		numberLabel: 'Nº de certificado',
+		view: 'Ver certificado',
+		back: 'Volver al portfolio',
+		pdf: 'Abrir el PDF original',
+		zoom: 'Ver a tamaño completo',
+		items: [
+			{
+				name: 'ISTQB® Certified Tester, Foundation Level (v4.0)',
+				short: 'ISTQB® CTFL v4.0',
+				issuer: 'ISTQB® · iSQI GmbH',
+				period: 'Agosto 2026',
+				date: '2026-08',
+				id: '26-CTFL 4-281186-12',
+				url: 'https://laurablancopereiro.github.io/Certificates/26-CTFL%204-281186-12.pdf',
+				slug: 'istqb-ctfl',
+				image: 'certificates/istqb-ctfl',
+				imageAlt: 'Certificado: ISTQB® Certified Tester, Foundation Level (v4.0), aprobado el 23/08/2026 por Laura Blanco Pereiro. Certificado Nº 26-CTFL 4-281186-12. Cubre fundamentos del testing, testing a lo largo del ciclo de vida del software, testing estático, análisis y diseño de pruebas, gestión de las actividades de prueba y herramientas de prueba. Emitido por iSQI GmbH, firmado por Erika Goericke, CEO. Incluye un código QR de verificación de autenticidad.',
+			},
+		],
+	},
 	contact: {
 		title: 'Hablemos',
 		text: '¿Tienes un proyecto, una oportunidad o simplemente quieres saludar? Escríbeme y hablamos.',
@@ -224,7 +279,7 @@ const en: Content = {
 			'Three-plus years in tech: I started as a Full Stack developer and today I automate tests and detect anomalies in automotive systems for major European manufacturers.',
 		ctaContact: 'Get in touch',
 		ctaLinkedin: 'View LinkedIn',
-		facts: { now: 'Now', since: 'since', focus: 'Day to day', studied: 'Education' },
+		facts: { now: 'Now', since: 'since', focus: 'Day to day', studied: 'Education', certified: 'Certified' },
 		focus: ['Robot Framework', 'Python', 'CAN · LIN · Ethernet'],
 	},
 	about: {
@@ -328,6 +383,28 @@ const en: Content = {
 		school: 'Universidade de Vigo',
 		period: 'July 2024',
 		date: '2024-07',
+	},
+	certifications: {
+		title: 'Certification',
+		numberLabel: 'Certificate no.',
+		view: 'View certificate',
+		back: 'Back to portfolio',
+		pdf: 'Open the original PDF',
+		zoom: 'View full size',
+		items: [
+			{
+				name: 'ISTQB® Certified Tester, Foundation Level (v4.0)',
+				short: 'ISTQB® CTFL v4.0',
+				issuer: 'ISTQB® · iSQI GmbH',
+				period: 'August 2026',
+				date: '2026-08',
+				id: '26-CTFL 4-281186-12',
+				url: 'https://laurablancopereiro.github.io/Certificates/26-CTFL%204-281186-12.pdf',
+				slug: 'istqb-ctfl',
+				image: 'certificates/istqb-ctfl',
+				imageAlt: 'Certificate: ISTQB® Certified Tester, Foundation Level (v4.0), successfully passed on 23/08/2026 by Laura Blanco Pereiro. Certificate No. 26-CTFL 4-281186-12. Covers the fundamentals of testing, testing throughout the software development lifecycle, static testing, test analysis and design, managing the test activities and test tools. Issued by iSQI GmbH, signed by Erika Goericke, CEO. Includes an authenticity-check QR code.',
+			},
+		],
 	},
 	contact: {
 		title: 'Let\'s talk',

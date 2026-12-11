@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { site, ui, type Content } from '../i18n/content';
+import { site, ui, certificatePath, type Content } from '../i18n/content';
 
 // /llms.txt: a plain Markdown summary of the portfolio for AI agents and LLM tools
 // (https://llmstxt.org). Generated from the same content as the pages, so it never drifts.
@@ -38,6 +38,14 @@ const section = (t: Content) =>
 		`## ${t.education.title}`,
 		'',
 		`- ${t.education.degree}, ${t.education.school} (${t.education.period})`,
+		'',
+		`## ${t.certifications.title}`,
+		'',
+		...t.certifications.items.map(
+			(c) =>
+				`- ${c.name}: ${c.issuer}, ${c.period}. ${t.certifications.numberLabel} ${c.id}. ` +
+				`[View](${new URL(certificatePath('en', c.slug), import.meta.env.SITE).href}) · [PDF](${c.url})`,
+		),
 		'',
 	].join('\n');
 

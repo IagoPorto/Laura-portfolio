@@ -1,0 +1,159 @@
+---
+// Shows a certificate as an image, so it opens instantly on any device
+// (some phones and in-app browsers download PDFs instead of displaying them).
+import Base from '../layouts/Base.astro';
+import { site, certificatePath, type Certification, type Content, type Locale } from '../i18n/content';
+
+interface Props {
+	locale: Locale;
+	t: Content;
+	cert: Certification;
+}
+
+const { locale, t, cert } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const home = locale === 'es' ? base : `${base}en/`;
+const img = (w: number) => `${base}${cert.image}-${w}.webp`;
+---
+
+<Base
+	locale={locale}
+	t={t}
+	title={`${cert.name} · ${site.name}`}
+	description={`${cert.name}: ${cert.issuer}, ${cert.period}. ${t.certifications.numberLabel} ${cert.id}.`}
+	pageType="WebPage"
+	alternates={{ es: certificatePath('es', cert.slug), en: certificatePath('en', cert.slug) }}
+>
+	<main id="main" class="cert-page">
+		<a class="back" href={`${home}#certifications`}><span aria-hidden="true">← </span>{t.certifications.back}</a>
+
+		<header class="cert-head">
+			<p class="cert-label">{t.certifications.title}</p>
+			<h1 class="cert-title">{cert.name}</h1>
+			<p class="cert-meta">
+				{site.name} · {cert.issuer} · <time datetime={cert.date}>{cert.period}</time>
+			</p>
+			<p class="cert-meta">
+				{t.certifications.numberLabel}: <strong>{cert.id}</strong>
+			</p>
+		</header>
+
+		<figure class="cert-figure">
+			<a href={img(1600)} target="_blank" rel="noopener" title={t.certifications.zoom}>
+				<img
+					src={img(900)}
+					srcset={`${img(900)} 900w, ${img(1600)} 1600w`}
+					sizes="(max-width: 860px) 100vw, 820px"
+					width="900"
+					height="1274"
+					alt={cert.imageAlt}
+					fetchpriority="high"
+				/>
+			</a>
+		</figure>
+
+		<p class="cert-actions">
+			<a class="btn btn-ghost" href={img(1600)} target="_blank" rel="noopener">{t.certifications.zoom}</a>
+			<a class="btn btn-ghost" href={cert.url} target="_blank" rel="noopener">{t.certifications.pdf}</a>
+			<a class="btn btn-primary" href={`${home}#certifications`}>{t.certifications.back}</a>
+		</p>
+	</main>
+</Base>
+
+<style>
+	.cert-page {
+		max-width: 860px;
+		padding-top: 2rem;
+		padding-bottom: 4rem;
+	}
+
+	.back {
+		display: inline-block;
+		margin-bottom: 1.6rem;
+		font-weight: 600;
+		font-size: 0.95rem;
+	}
+
+	.cert-label {
+		margin: 0 0 0.4rem;
+		font-size: 0.78rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--accent);
+	}
+
+	.cert-title {
+		font-family: var(--serif);
+		font-weight: 600;
+		font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+		line-height: 1.15;
+		margin: 0 0 0.8rem;
+		letter-spacing: -0.01em;
+	}
+
+	.cert-meta {
+		margin: 0 0 0.2rem;
+		color: var(--muted);
+	}
+
+	.cert-meta strong {
+		color: var(--ink);
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.cert-figure {
+		margin: 2rem 0;
+	}
+
+	.cert-figure img {
+		width: 100%;
+		height: auto;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		box-shadow: var(--shadow);
+		background: #fff;
+		cursor: zoom-in;
+	}
+
+	.cert-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.8rem;
+		margin: 0;
+	}
+
+	.btn {
+		display: inline-block;
+		padding: 0.7rem 1.4rem;
+		border-radius: 999px;
+		font-weight: 600;
+		font-size: 0.92rem;
+		border: 1.5px solid transparent;
+		transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+	}
+
+	.btn-primary {
+		background: var(--accent);
+		color: #fff;
+	}
+
+	.btn-primary:hover {
+		background: var(--accent-deep);
+		color: #fff;
+		transform: translateY(-2px);
+	}
+
+	.btn-ghost {
+		border-color: var(--line);
+		background: var(--bg);
+		color: var(--ink);
+	}
+
+	.btn-ghost:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+		transform: translateY(-2px);
+	}
+</style>

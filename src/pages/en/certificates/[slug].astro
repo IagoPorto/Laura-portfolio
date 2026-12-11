@@ -1,0 +1,12 @@
+---
+import CertificatePage from '../../../components/CertificatePage.astro';
+import { ui } from '../../../i18n/content';
+
+export function getStaticPaths() {
+	return ui.en.certifications.items.map((cert) => ({ params: { slug: cert.slug }, props: { cert } }));
+}
+
+const { cert } = Astro.props;
+---
+
+<CertificatePage locale="en" t={ui.en} cert={cert} />
