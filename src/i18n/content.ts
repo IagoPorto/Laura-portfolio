@@ -110,7 +110,7 @@ const es: Content = {
 	meta: {
 		title: 'Laura Blanco Pereiro — Test Engineer & Desarrolladora Full Stack',
 		description:
-			'Test Engineer en Vigo: automatización de pruebas con Robot Framework y Python, análisis de anomalías en ECUs de automoción y desarrollo Full Stack (React, Django, Vue).',
+			'Test Engineer en Vigo: automatización de pruebas con Robot Framework y Python, análisis de ECUs de automoción y trato directo con clientes. También desarrollo Full Stack (Django, Vue, React).',
 		jsonLd: 'Ingeniera de Telecomunicaciones, Test Engineer y desarrolladora Full Stack afincada en Vigo.',
 		cardAlt:
 			'Tarjeta de Laura Blanco Pereiro: Test Engineer y desarrolladora Full Stack. Automatización de pruebas, ECUs de automoción y desarrollo web. Vigo, España.',
@@ -121,17 +121,18 @@ const es: Content = {
 		role: 'Test Engineer y desarrolladora web',
 		tagline: 'Convierto el rigor técnico en calidad que se nota, con una pizca de creatividad.',
 		summary:
-			'Más de tres años en el sector tecnológico: empecé como desarrolladora Full Stack y hoy automatizo pruebas y detecto anomalías en sistemas de automoción para grandes fabricantes europeos.',
+			'Más de tres años en el sector tecnológico: empecé como desarrolladora Full Stack y hoy automatizo pruebas y detecto anomalías en sistemas de automoción para grandes fabricantes europeos, en contacto constante con el cliente.',
 		ctaContact: 'Hablemos',
 		ctaLinkedin: 'Ver LinkedIn',
 		facts: { now: 'Ahora', since: 'desde', focus: 'Día a día', studied: 'Formación', certified: 'Certificación' },
-		focus: ['Robot Framework', 'Python', 'CAN · LIN · Ethernet'],
+		focus: ['Trato con clientes', 'Robot Framework', 'Python', 'CAN · LIN · Ethernet'],
 	},
 	about: {
 		title: 'Sobre mí',
 		paragraphs: [
 			'Soy ingeniera de telecomunicaciones por la Universidade de Vigo. Mi carrera empezó en Technica Engineering como desarrolladora Full Stack y hoy me dedico a la automatización de pruebas, velando por que el software del sector de la automoción cumpla los estándares de calidad de los fabricantes más exigentes.',
-			'Me mueve el equilibrio entre rigor y creatividad: me gusta escribir código limpio, diseñar soluciones centradas en las personas y trabajar codo con codo con el cliente. La tecnología que uso habitualmente incluye React, TypeScript, Python, Django y Robot Framework.',
+			'Trabajar con clientes es parte de mi día a día: les informo de los resultados, coordino con ellos pruebas conjuntas y doy soporte técnico a otras empresas. Me gusta trabajar codo con codo con ellos.',
+			'Me mueve el equilibrio entre rigor y creatividad: me gusta escribir código limpio y diseñar soluciones centradas en las personas. La tecnología que uso habitualmente incluye React, TypeScript, Python, Django y Robot Framework.',
 			'Vivo en Vigo. Cuando no estoy automatizando una prueba o afinando una interfaz, me encontrarás buscando ese detalle que hace especial cada proyecto.',
 		],
 	},
@@ -146,12 +147,12 @@ const es: Content = {
 				start: '2024-01',
 				bullets: [
 					'Automatización de flujos de prueba con Robot Framework y Python, mejorando la cobertura de testing y reduciendo los tiempos de validación manual.',
+					'Comunicación constante con el cliente, incluyendo reporte de resultados y coordinación de pruebas conjuntas.',
+					'Soporte técnico a otras empresas a través de una plataforma especializada.',
 					'Detección y análisis de anomalías funcionales en ECUs utilizadas por fabricantes líderes del sector automotriz.',
 					'Ejecución de pruebas manuales y automatizadas para validar funcionalidades clave, asegurando el cumplimiento de los requisitos técnicos y de calidad del cliente.',
 					'Gestión de herramientas de testing para la simulación y análisis de redes de comunicación (CAN, LIN, Ethernet).',
 					'Integración de IA y manejo de agentes en los flujos de prueba para acelerar la detección y el análisis de incidencias.',
-					'Comunicación constante con el cliente, incluyendo reporte de resultados y coordinación de pruebas conjuntas.',
-					'Soporte técnico a otras empresas a través de una plataforma especializada.',
 				],
 			},
 			{
@@ -198,7 +199,7 @@ const es: Content = {
 			},
 			{
 				name: 'Forma de trabajar',
-				items: ['Scrum', 'Comunicación con cliente', 'Soporte técnico', 'IA y agentes en testing'],
+				items: ['Comunicación con clientes', 'Coordinación de pruebas conjuntas', 'Soporte técnico a empresas', 'Scrum', 'IA y agentes en testing'],
 			},
 		],
 	},
@@ -265,7 +266,7 @@ const en: Content = {
 	meta: {
 		title: 'Laura Blanco Pereiro — Test Engineer & Full Stack Developer',
 		description:
-			'Test Engineer with 3+ years in tech: test automation with Robot Framework and Python, anomaly detection in automotive ECUs, and Full Stack development (Django, Vue.js, React). Based in Vigo, Spain.',
+			'Test Engineer with 3+ years in tech: test automation with Robot Framework and Python, automotive ECU analysis and direct work with clients. Also Full Stack development. Based in Vigo, Spain.',
 		jsonLd: 'Telecommunications engineer, Test Engineer and Full Stack developer based in Vigo.',
 		cardAlt:
 			'Card for Laura Blanco Pereiro: Test Engineer and Full Stack Developer. Test automation, automotive ECUs and web development. Vigo, Spain.',
@@ -276,17 +277,18 @@ const en: Content = {
 		role: 'Test Engineer & web developer',
 		tagline: 'Turning technical rigour into quality you can feel, with a hint of creativity.',
 		summary:
-			'Three-plus years in tech: I started as a Full Stack developer and today I automate tests and detect anomalies in automotive systems for major European manufacturers.',
+			'Three-plus years in tech: I started as a Full Stack developer and today I automate tests and detect anomalies in automotive systems for major European manufacturers, in constant contact with the client.',
 		ctaContact: 'Get in touch',
 		ctaLinkedin: 'View LinkedIn',
 		facts: { now: 'Now', since: 'since', focus: 'Day to day', studied: 'Education', certified: 'Certified' },
-		focus: ['Robot Framework', 'Python', 'CAN · LIN · Ethernet'],
+		focus: ['Working with clients', 'Robot Framework', 'Python', 'CAN · LIN · Ethernet'],
 	},
 	about: {
 		title: 'About me',
 		paragraphs: [
 			'I hold a telecommunications engineering degree from the Universidade de Vigo. My career started at Technica Engineering as a Full Stack developer, and today I focus on test automation, making sure automotive software meets the quality standards of the most demanding manufacturers.',
-			'I am driven by the balance between rigour and creativity: writing clean code, designing people-centred solutions and working shoulder to shoulder with the client. My everyday stack includes React, TypeScript, Python, Django and Robot Framework.',
+			'Working with clients is part of my day to day: I report results to them, coordinate joint testing with them and provide technical support to other companies. I enjoy working shoulder to shoulder with them.',
+			'I am driven by the balance between rigour and creativity: writing clean code and designing people-centred solutions. My everyday stack includes React, TypeScript, Python, Django and Robot Framework.',
 			'I live in Vigo. When I am not automating a test or fine-tuning an interface, you will find me chasing the little detail that makes each project special.',
 		],
 	},
@@ -301,12 +303,12 @@ const en: Content = {
 				start: '2024-01',
 				bullets: [
 					'Automated test flows with Robot Framework and Python, improving test coverage and cutting manual validation time.',
+					'Kept constant communication with the client, reporting results and coordinating joint testing.',
+					'Provided technical support to other companies through a specialised platform.',
 					'Detected and analysed functional anomalies in ECUs used by leading automotive manufacturers.',
 					'Ran manual and automated tests to validate key features and ensure client technical and quality requirements are met.',
 					'Managed testing tools for simulating and analysing communication networks (CAN, LIN, Ethernet).',
 					'Brought AI and agent orchestration into test flows to speed up anomaly detection and analysis.',
-					'Kept constant communication with the client, reporting results and coordinating joint testing.',
-					'Provided technical support to other companies through a specialised platform.',
 				],
 			},
 			{
@@ -353,7 +355,7 @@ const en: Content = {
 			},
 			{
 				name: 'Ways of working',
-				items: ['Scrum', 'Client communication', 'Technical support', 'AI & agents in testing'],
+				items: ['Client communication', 'Joint test coordination', 'Technical support for companies', 'Scrum', 'AI & agents in testing'],
 			},
 		],
 	},
