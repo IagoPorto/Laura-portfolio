@@ -115,7 +115,13 @@ const es: Content = {
 		cardAlt:
 			'Tarjeta de Laura Blanco Pereiro: Test Engineer y desarrolladora Full Stack. Automatización de pruebas, ECUs de automoción y desarrollo web. Vigo, España.',
 	},
-	nav: { about: 'Sobre mí', experience: 'Experiencia', skills: 'Habilidades', projects: 'Proyectos', contact: 'Contacto' },
+	nav: {
+		about: 'Sobre mí',
+		experience: 'Experiencia',
+		skills: 'Habilidades',
+		projects: 'Proyectos',
+		contact: 'Contacto',
+	},
 	hero: {
 		greeting: 'Hola, soy',
 		role: 'Test Engineer y desarrolladora web',
@@ -177,7 +183,15 @@ const es: Content = {
 		groups: [
 			{
 				name: 'Testing y automoción',
-				items: ['Robot Framework', 'Automatización de pruebas', 'Pruebas manuales', 'Tests unitarios', 'CAN · LIN · Ethernet', 'Firewall Protocol', 'Análisis de ECUs'],
+				items: [
+					'Robot Framework',
+					'Automatización de pruebas',
+					'Pruebas manuales',
+					'Tests unitarios',
+					'CAN · LIN · Ethernet',
+					'Firewall Protocol',
+					'Análisis de ECUs',
+				],
 			},
 			{
 				name: 'Desarrollo',
@@ -199,7 +213,13 @@ const es: Content = {
 			},
 			{
 				name: 'Forma de trabajar',
-				items: ['Comunicación con clientes', 'Coordinación de pruebas conjuntas', 'Soporte técnico a empresas', 'Scrum', 'IA y agentes en testing'],
+				items: [
+					'Comunicación con clientes',
+					'Coordinación de pruebas conjuntas',
+					'Soporte técnico a empresas',
+					'Scrum',
+					'IA y agentes en testing',
+				],
 			},
 		],
 	},
@@ -248,7 +268,8 @@ const es: Content = {
 				url: 'https://laurablancopereiro.github.io/Certificates/26-CTFL%204-281186-12.pdf',
 				slug: 'istqb-ctfl',
 				image: 'certificates/istqb-ctfl',
-				imageAlt: 'Certificado: ISTQB® Certified Tester, Foundation Level (v4.0), aprobado el 23/08/2026 por Laura Blanco Pereiro. Certificado Nº 26-CTFL 4-281186-12. Cubre fundamentos del testing, testing a lo largo del ciclo de vida del software, testing estático, análisis y diseño de pruebas, gestión de las actividades de prueba y herramientas de prueba. Emitido por iSQI GmbH, firmado por Erika Goericke, CEO. Incluye un código QR de verificación de autenticidad.',
+				imageAlt:
+					'Certificado: ISTQB® Certified Tester, Foundation Level (v4.0), aprobado el 23/08/2026 por Laura Blanco Pereiro. Certificado Nº 26-CTFL 4-281186-12. Cubre fundamentos del testing, testing a lo largo del ciclo de vida del software, testing estático, análisis y diseño de pruebas, gestión de las actividades de prueba y herramientas de prueba. Emitido por iSQI GmbH, firmado por Erika Goericke, CEO. Incluye un código QR de verificación de autenticidad.',
 			},
 		],
 	},
@@ -318,7 +339,7 @@ const en: Content = {
 				start: '2023-07',
 				end: '2023-12',
 				bullets: [
-					'Built a web server for managing the company\'s hardware devices and designed its architecture.',
+					"Built a web server for managing the company's hardware devices and designed its architecture.",
 					'Implemented an API with Python and Django.',
 					'Built the user interface with JavaScript, Vue.js and Quasar.',
 					'Created the database with PostgreSQL and a user-management module with Active Directory and LDAP.',
@@ -333,7 +354,15 @@ const en: Content = {
 		groups: [
 			{
 				name: 'Testing & automotive',
-				items: ['Robot Framework', 'Test automation', 'Manual testing', 'Unit tests', 'CAN · LIN · Ethernet', 'Firewall Protocol', 'ECU analysis'],
+				items: [
+					'Robot Framework',
+					'Test automation',
+					'Manual testing',
+					'Unit tests',
+					'CAN · LIN · Ethernet',
+					'Firewall Protocol',
+					'ECU analysis',
+				],
 			},
 			{
 				name: 'Development',
@@ -355,7 +384,13 @@ const en: Content = {
 			},
 			{
 				name: 'Ways of working',
-				items: ['Client communication', 'Joint test coordination', 'Technical support for companies', 'Scrum', 'AI & agents in testing'],
+				items: [
+					'Client communication',
+					'Joint test coordination',
+					'Technical support for companies',
+					'Scrum',
+					'AI & agents in testing',
+				],
 			},
 		],
 	},
@@ -404,13 +439,14 @@ const en: Content = {
 				url: 'https://laurablancopereiro.github.io/Certificates/26-CTFL%204-281186-12.pdf',
 				slug: 'istqb-ctfl',
 				image: 'certificates/istqb-ctfl',
-				imageAlt: 'Certificate: ISTQB® Certified Tester, Foundation Level (v4.0), successfully passed on 23/08/2026 by Laura Blanco Pereiro. Certificate No. 26-CTFL 4-281186-12. Covers the fundamentals of testing, testing throughout the software development lifecycle, static testing, test analysis and design, managing the test activities and test tools. Issued by iSQI GmbH, signed by Erika Goericke, CEO. Includes an authenticity-check QR code.',
+				imageAlt:
+					'Certificate: ISTQB® Certified Tester, Foundation Level (v4.0), successfully passed on 23/08/2026 by Laura Blanco Pereiro. Certificate No. 26-CTFL 4-281186-12. Covers the fundamentals of testing, testing throughout the software development lifecycle, static testing, test analysis and design, managing the test activities and test tools. Issued by iSQI GmbH, signed by Erika Goericke, CEO. Includes an authenticity-check QR code.',
 			},
 		],
 	},
 	contact: {
-		title: 'Let\'s talk',
-		text: 'Have a project, an opportunity or just want to say hi? Drop me a line and let\'s talk.',
+		title: "Let's talk",
+		text: "Have a project, an opportunity or just want to say hi? Drop me a line and let's talk.",
 		email: 'Send an email',
 		linkedin: 'LinkedIn',
 		github: 'GitHub',
