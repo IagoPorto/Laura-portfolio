@@ -43,6 +43,17 @@ npm run build    # genera la carpeta dist/ con el sitio listo
 npm run preview  # previsualiza el build en local
 ```
 
+## Revisar el código
+
+```sh
+npm run lint          # oxlint: errores habituales en JS/TS y en los scripts de los .astro
+npm run check         # astro check: tipos (por ejemplo, un texto que existe en un idioma y falta en el otro)
+npm run format        # oxfmt: da formato a todo
+npm run format:check  # comprueba el formato sin cambiar nada
+```
+
+Los tres (lint, formato y tipos) se ejecutan en cada pull request antes de compilar.
+
 ## Cómo editar el contenido
 
 Abre `src/i18n/content.ts`. Cada campo existe en `es` y en `en`; edita los textos y guarda. El resto se actualiza solo. Para cambiar los enlaces de LinkedIn/GitHub o el email, se editan las constantes de arriba del fichero (`site.email`, `site.linkedin`, `site.github`).

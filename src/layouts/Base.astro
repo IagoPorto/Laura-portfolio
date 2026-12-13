@@ -528,7 +528,7 @@ const structuredData = {
 			if (!prefersReduced && !automated) {
 				// Cards below the fold fade up as they enter the viewport. Content already on screen
 				// (the hero) is never hidden, so it paints immediately.
-				const revealTargets = Array.from(document.querySelectorAll('.card')).filter(
+				const revealTargets = Array.from(document.querySelectorAll<HTMLElement>('.card')).filter(
 					(el) => el.getBoundingClientRect().top > window.innerHeight
 				);
 				if (revealTargets.length) {
@@ -554,10 +554,10 @@ const structuredData = {
 				}
 
 				// Scrollspy: mark the section currently in view on the header.
-				const navLinks = Array.from(document.querySelectorAll('.nav-links a[href*="#"]'));
+				const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-links a[href*="#"]'));
 				const spyTargets = navLinks
-					.map((a) => document.getElementById(a.getAttribute('href').split('#')[1]))
-					.filter(Boolean);
+					.map((a) => document.getElementById(a.hash.slice(1)))
+					.filter((el) => el !== null);
 				if (spyTargets.length) {
 					const spy = new IntersectionObserver(
 						(entries) => {
@@ -565,7 +565,7 @@ const structuredData = {
 								if (entry.isIntersecting) {
 									const id = entry.target.id;
 									navLinks.forEach((a) =>
-										a.classList.toggle('active', a.getAttribute('href').split('#')[1] === id)
+										a.classList.toggle('active', a.hash.slice(1) === id)
 									);
 								}
 							}
