@@ -25,7 +25,10 @@ const img = (w: number) => `${base}${cert.image}-${w}.webp`;
 	alternates={{ es: certificatePath('es', cert.slug), en: certificatePath('en', cert.slug) }}
 >
 	<main id="main" class="cert-page">
-		<a class="back" href={`${home}#certifications`}><span aria-hidden="true">← </span>{t.certifications.back}</a>
+		<a class="back" href={`${home}#certifications`}>
+			<span aria-hidden="true">← </span>
+			{t.certifications.back}
+		</a>
 
 		<header class="cert-head">
 			<p class="cert-label">{t.certifications.title}</p>
@@ -53,9 +56,15 @@ const img = (w: number) => `${base}${cert.image}-${w}.webp`;
 		</figure>
 
 		<p class="cert-actions">
-			<a class="btn btn-ghost" href={img(1600)} target="_blank" rel="noopener">{t.certifications.zoom}</a>
-			<a class="btn btn-ghost" href={cert.url} target="_blank" rel="noopener">{t.certifications.pdf}</a>
-			<a class="btn btn-primary" href={`${home}#certifications`}>{t.certifications.back}</a>
+			<a class="btn btn-ghost" href={img(1600)} target="_blank" rel="noopener">
+				{t.certifications.zoom}
+			</a>
+			<a class="btn btn-ghost" href={cert.url} target="_blank" rel="noopener">
+				{t.certifications.pdf}
+			</a>
+			<a class="btn btn-primary" href={`${home}#certifications`}>
+				{t.certifications.back}
+			</a>
 		</p>
 	</main>
 </Base>
@@ -131,7 +140,10 @@ const img = (w: number) => `${base}${cert.image}-${w}.webp`;
 		font-weight: 600;
 		font-size: 0.92rem;
 		border: 1.5px solid transparent;
-		transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+		transition:
+			transform 0.15s ease,
+			background 0.15s ease,
+			border-color 0.15s ease;
 	}
 
 	.btn-primary {

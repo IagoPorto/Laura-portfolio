@@ -40,43 +40,49 @@ const photoUrl = site.photo ? `${base}${site.photo}` : '';
 
 			<div class="hero-main">
 				<p class="hero-eyebrow">{t.hero.greeting}</p>
-				<h1 id="hero-name" class="hero-name">{site.name}</h1>
+				<h1 id="hero-name" class="hero-name">
+					{site.name}
+				</h1>
 				<p class="hero-role">{t.hero.role}</p>
 				<p class="hero-tagline">{t.hero.tagline}</p>
 				<p class="hero-summary">{t.hero.summary}</p>
 				<div class="hero-cta">
-					<a class="btn btn-primary" href="#contact">{t.hero.ctaContact}</a>
-					<a class="btn btn-ghost" href={site.linkedin} target="_blank" rel="me noopener">{t.hero.ctaLinkedin}</a>
+					<a class="btn btn-primary" href="#contact">
+						{t.hero.ctaContact}
+					</a>
+					<a class="btn btn-ghost" href={site.linkedin} target="_blank" rel="me noopener">
+						{t.hero.ctaLinkedin}
+					</a>
 				</div>
 			</div>
 
 			<div class="facts card">
-				{
-					photoUrl ? (
-						<img class="facts-photo" src={photoUrl} alt={site.name} width="96" height="96" />
-					) : (
-						<div class="facts-mono" aria-hidden="true">{site.monogram}</div>
-					)
-				}
+				{photoUrl ? (
+					<img class="facts-photo" src={photoUrl} alt={site.name} width="96" height="96" />
+				) : (
+					<div class="facts-mono" aria-hidden="true">
+						{site.monogram}
+					</div>
+				)}
 				<dl class="facts-list">
-					{
-						current && (
-							<div>
-								<dt>{t.hero.facts.now}</dt>
-								<dd>
-									<strong>{current.position}</strong> · {current.company}
-									<span class="facts-sub">
-										{t.hero.facts.since} <time datetime={current.start}>{current.start.slice(0, 4)}</time>
-									</span>
-								</dd>
-							</div>
-						)
-					}
+					{current && (
+						<div>
+							<dt>{t.hero.facts.now}</dt>
+							<dd>
+								<strong>{current.position}</strong> · {current.company}
+								<span class="facts-sub">
+									{t.hero.facts.since} <time datetime={current.start}>{current.start.slice(0, 4)}</time>
+								</span>
+							</dd>
+						</div>
+					)}
 					<div>
 						<dt>{t.hero.facts.focus}</dt>
 						<dd>
 							<ul class="chips chips-sm">
-								{t.hero.focus.map((tool) => <li>{tool}</li>)}
+								{t.hero.focus.map((tool) => (
+									<li>{tool}</li>
+								))}
 							</ul>
 						</dd>
 					</div>
@@ -89,22 +95,31 @@ const photoUrl = site.photo ? `${base}${site.photo}` : '';
 							</span>
 						</dd>
 					</div>
-					{
-						t.certifications.items.map((cert) => (
-							<div>
-								<dt>{t.hero.facts.certified}</dt>
-								<dd>
-									<a href="#certifications">{cert.short}</a>
-									<span class="facts-sub">
-										Foundation Level · <time datetime={cert.date}>{cert.date.slice(0, 4)}</time>
-									</span>
-								</dd>
-							</div>
-						))
-					}
+					{t.certifications.items.map((cert) => (
+						<div>
+							<dt>{t.hero.facts.certified}</dt>
+							<dd>
+								<a href="#certifications">{cert.short}</a>
+								<span class="facts-sub">
+									Foundation Level · <time datetime={cert.date}>{cert.date.slice(0, 4)}</time>
+								</span>
+							</dd>
+						</div>
+					))}
 				</dl>
 				<p class="facts-location">
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.8"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" />
+						<circle cx="12" cy="10" r="2.5" />
+					</svg>
 					{site.location}
 				</p>
 			</div>
@@ -112,131 +127,155 @@ const photoUrl = site.photo ? `${base}${site.photo}` : '';
 	</section>
 
 	<section id="about" aria-labelledby="about-title">
-		<h2 id="about-title" class="section-title">{t.about.title}</h2>
+		<h2 id="about-title" class="section-title">
+			{t.about.title}
+		</h2>
 		<div class="about-text">
-			{t.about.paragraphs.map((p) => <p>{p}</p>)}
+			{t.about.paragraphs.map((p) => (
+				<p>{p}</p>
+			))}
 		</div>
 	</section>
 
 	<section id="experience" class="band" aria-labelledby="experience-title">
-		<h2 id="experience-title" class="section-title">{t.experience.title}</h2>
+		<h2 id="experience-title" class="section-title">
+			{t.experience.title}
+		</h2>
 
-		{
-			companies.map((group) => (
-				<article class="company card">
-					<h3 class="company-name">{group.company}</h3>
-					<ol class="roles">
-						{group.roles.map((job) => {
-							const [shown, more] = splitBullets(job.bullets);
-							return (
-								<li class:list={['role', { current: !job.end }]}>
-									<div class="role-head">
-										<h4 class="role-position">{job.position}</h4>
-										<p class="role-period">
-											<time datetime={job.start}>{job.period}</time>
-										</p>
-									</div>
-									<ul class="role-bullets">
-										{shown.map((b) => <li>{b}</li>)}
-									</ul>
-									{more.length > 0 && (
-										<details class="role-more">
-											<summary>{t.experience.showMore.replace('{n}', String(more.length))}</summary>
-											<ul class="role-bullets">
-												{more.map((b) => <li>{b}</li>)}
-											</ul>
-										</details>
-									)}
-								</li>
-							);
-						})}
-					</ol>
-				</article>
-			))
-		}
+		{companies.map((group) => (
+			<article class="company card">
+				<h3 class="company-name">{group.company}</h3>
+				<ol class="roles">
+					{group.roles.map((job) => {
+						const [shown, more] = splitBullets(job.bullets);
+						return (
+							<li class:list={['role', { current: !job.end }]}>
+								<div class="role-head">
+									<h4 class="role-position">{job.position}</h4>
+									<p class="role-period">
+										<time datetime={job.start}>{job.period}</time>
+									</p>
+								</div>
+								<ul class="role-bullets">
+									{shown.map((b) => (
+										<li>{b}</li>
+									))}
+								</ul>
+								{more.length > 0 && (
+									<details class="role-more">
+										<summary>{t.experience.showMore.replace('{n}', String(more.length))}</summary>
+										<ul class="role-bullets">
+											{more.map((b) => (
+												<li>{b}</li>
+											))}
+										</ul>
+									</details>
+								)}
+							</li>
+						);
+					})}
+				</ol>
+			</article>
+		))}
 
 		<div class="credentials">
 			<div id="education" class="cred card">
 				<div class="cred-top">
 					<p class="cred-label">{t.education.title}</p>
-					<p class="cred-period"><time datetime={t.education.date}>{t.education.period}</time></p>
+					<p class="cred-period">
+						<time datetime={t.education.date}>{t.education.period}</time>
+					</p>
 				</div>
 				<h3 class="cred-name">{t.education.degree}</h3>
 				<p class="cred-issuer">{t.education.school}</p>
 			</div>
 
-			{
-				t.certifications.items.map((cert) => (
-					<div id="certifications" class="cred card">
-						<div class="cred-top">
-							<p class="cred-label">{t.certifications.title}</p>
-							<p class="cred-period">
-								<time datetime={cert.date}>{cert.period}</time>
-							</p>
-						</div>
-						<h3 class="cred-name">{cert.name}</h3>
-						<p class="cred-issuer">{cert.issuer}</p>
-						<p class="cred-id">
-							{t.certifications.numberLabel}: <span>{cert.id}</span>
+			{t.certifications.items.map((cert) => (
+				<div id="certifications" class="cred card">
+					<div class="cred-top">
+						<p class="cred-label">{t.certifications.title}</p>
+						<p class="cred-period">
+							<time datetime={cert.date}>{cert.period}</time>
 						</p>
-						<a class="cred-link" href={certificatePath(locale, cert.slug)} target="_blank" rel="noopener">
-							{t.certifications.view}
-							<span aria-hidden="true"> ↗</span>
-						</a>
 					</div>
-				))
-			}
+					<h3 class="cred-name">{cert.name}</h3>
+					<p class="cred-issuer">{cert.issuer}</p>
+					<p class="cred-id">
+						{t.certifications.numberLabel}: <span>{cert.id}</span>
+					</p>
+					<a class="cred-link" href={certificatePath(locale, cert.slug)} target="_blank" rel="noopener">
+						{t.certifications.view}
+						<span aria-hidden="true"> ↗</span>
+					</a>
+				</div>
+			))}
 		</div>
 	</section>
 
 	<section id="skills" aria-labelledby="skills-title">
-		<h2 id="skills-title" class="section-title">{t.skills.title}</h2>
+		<h2 id="skills-title" class="section-title">
+			{t.skills.title}
+		</h2>
 		<p class="section-intro">{t.skills.intro}</p>
 		<div class="skill-groups">
-			{
-				t.skills.groups.map((group, i) => (
-					<div class:list={['skill-group', { primary: i === 0 }]}>
-						<h3 class="skill-group-name">{group.name}</h3>
-						<ul class="chips">
-							{group.items.map((item) => <li>{item}</li>)}
-						</ul>
-					</div>
-				))
-			}
+			{t.skills.groups.map((group, i) => (
+				<div class:list={['skill-group', { primary: i === 0 }]}>
+					<h3 class="skill-group-name">{group.name}</h3>
+					<ul class="chips">
+						{group.items.map((item) => (
+							<li>{item}</li>
+						))}
+					</ul>
+				</div>
+			))}
 		</div>
 	</section>
 
 	<section id="projects" class="band" aria-labelledby="projects-title">
-		<h2 id="projects-title" class="section-title">{t.projects.title}</h2>
+		<h2 id="projects-title" class="section-title">
+			{t.projects.title}
+		</h2>
 		<p class="section-intro">{t.projects.intro}</p>
 		<div class="project-grid">
-			{
-				t.projects.items.map((project, i) => (
-					<article class="project card">
-						<p class="project-kind">
-							<span class="project-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-							{project.kind}
-						</p>
-						<h3 class="project-name">{project.name}</h3>
-						<p class="project-desc">{project.description}</p>
-						<ul class="chips chips-sm">
-							{project.tech.map((tech) => <li>{tech}</li>)}
-						</ul>
-					</article>
-				))
-			}
+			{t.projects.items.map((project, i) => (
+				<article class="project card">
+					<p class="project-kind">
+						<span class="project-index" aria-hidden="true">
+							{String(i + 1).padStart(2, '0')}
+						</span>
+						{project.kind}
+					</p>
+					<h3 class="project-name">{project.name}</h3>
+					<p class="project-desc">{project.description}</p>
+					<ul class="chips chips-sm">
+						{project.tech.map((tech) => (
+							<li>{tech}</li>
+						))}
+					</ul>
+				</article>
+			))}
 		</div>
 	</section>
 
 	<section id="contact" class="contact" aria-labelledby="contact-title">
-		<h2 id="contact-title" class="section-title">{t.contact.title}</h2>
+		<h2 id="contact-title" class="section-title">
+			{t.contact.title}
+		</h2>
 		<p class="contact-text">{t.contact.text}</p>
 		<address>
-			<a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
+			<a class="contact-email" href={`mailto:${site.email}`}>
+				{site.email}
+			</a>
 			<div class="hero-cta">
-				<a class="btn btn-primary" href={`mailto:${site.email}`}>{t.contact.email}</a>
-				<a class="btn btn-ghost" href={site.linkedin} target="_blank" rel="me noopener">{t.contact.linkedin}</a>
-				<a class="btn btn-ghost" href={site.github} target="_blank" rel="me noopener">{t.contact.github}</a>
+				<a class="btn btn-primary" href={`mailto:${site.email}`}>
+					{t.contact.email}
+				</a>
+				<a class="btn btn-ghost" href={site.linkedin} target="_blank" rel="me noopener">
+					{t.contact.linkedin}
+				</a>
+				<a class="btn btn-ghost" href={site.github} target="_blank" rel="me noopener">
+					{t.contact.github}
+				</a>
 			</div>
 		</address>
 	</section>
@@ -313,7 +352,11 @@ const photoUrl = site.photo ? `${base}${site.photo}` : '';
 		font-weight: 600;
 		font-size: 0.95rem;
 		border: 1.5px solid transparent;
-		transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+		transition:
+			transform 0.15s ease,
+			box-shadow 0.15s ease,
+			background 0.15s ease,
+			border-color 0.15s ease;
 	}
 
 	.btn-primary {

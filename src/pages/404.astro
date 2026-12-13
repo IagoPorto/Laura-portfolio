@@ -10,11 +10,15 @@ const home = import.meta.env.BASE_URL;
 		<div class="blob blob-1" aria-hidden="true"></div>
 		<div class="blob blob-2" aria-hidden="true"></div>
 		<div class="error-card">
-			<div class="mono" aria-hidden="true">{site.monogram}</div>
+			<div class="mono" aria-hidden="true">
+				{site.monogram}
+			</div>
 			<p class="code">404</p>
 			<h1 class="title">Ups, esta página se ha perdido.</h1>
 			<p class="text">Déjame ayudarte a volver al camino.</p>
-			<a class="btn" href={home}>Volver al inicio</a>
+			<a class="btn" href={home}>
+				Volver al inicio
+			</a>
 		</div>
 	</main>
 </Base>
@@ -81,7 +85,10 @@ const home = import.meta.env.BASE_URL;
 		color: #fff;
 		font-weight: 600;
 		font-size: 0.95rem;
-		transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+		transition:
+			background 0.15s ease,
+			transform 0.15s ease,
+			box-shadow 0.15s ease;
 	}
 
 	.btn:hover {
