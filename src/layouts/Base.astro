@@ -83,14 +83,28 @@ const person = {
 	],
 	knowsAbout: t.skills.groups.flatMap((group) => group.items),
 };
+// Google reads the site name shown in search results from the WebSite entry on the home page.
 const structuredData = {
 	'@context': 'https://schema.org',
-	'@type': pageType,
-	url: canonical,
-	inLanguage: htmlLang,
-	name: pageTitle,
-	description: pageDescription,
-	mainEntity: person,
+	'@graph': [
+		{
+			'@type': 'WebSite',
+			'@id': `${esAbs}#website`,
+			url: esAbs,
+			name: site.name,
+			alternateName: new URL(esAbs).hostname,
+			inLanguage: ['es-ES', 'en-GB'],
+		},
+		{
+			'@type': pageType,
+			url: canonical,
+			inLanguage: htmlLang,
+			name: pageTitle,
+			description: pageDescription,
+			isPartOf: { '@id': `${esAbs}#website` },
+			mainEntity: person,
+		},
+	],
 };
 ---
 
@@ -102,6 +116,7 @@ const structuredData = {
 		<meta name="generator" content={Astro.generator} />
 		<link rel="icon" href={`${base}favicon.ico`} sizes="32x32" />
 		<link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+		<link rel="icon" type="image/png" sizes="192x192" href={`${base}icon-192.png`} />
 		<link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
 		<link rel="manifest" href={`${base}site.webmanifest`} />
 		<meta name="theme-color" content="#fffdfa" />
