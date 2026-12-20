@@ -104,6 +104,7 @@ export interface Content {
 	};
 	contact: { title: string; text: string; email: string; linkedin: string; github: string };
 	footer: { rights: string; madeWith: string };
+	notFound: { title: string; heading: string; text: string; back: string };
 }
 
 const es: Content = {
@@ -281,6 +282,12 @@ const es: Content = {
 		github: 'GitHub',
 	},
 	footer: { rights: 'Todos los derechos reservados.', madeWith: 'Hecho con cariño en Vigo.' },
+	notFound: {
+		title: 'Página no encontrada',
+		heading: 'Ups, esta página se ha perdido.',
+		text: 'Déjame ayudarte a volver al camino.',
+		back: 'Volver al inicio',
+	},
 };
 
 const en: Content = {
@@ -452,6 +459,12 @@ const en: Content = {
 		github: 'GitHub',
 	},
 	footer: { rights: 'All rights reserved.', madeWith: 'Made with love in Vigo.' },
+	notFound: {
+		title: 'Page not found',
+		heading: 'Oops, this page got lost.',
+		text: 'Let me help you find your way back.',
+		back: 'Back to home',
+	},
 };
 
 export const ui: Record<Locale, Content> = { es, en };
