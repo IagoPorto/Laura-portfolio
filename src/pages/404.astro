@@ -1,12 +1,69 @@
 ---
 import Base from '../layouts/Base.astro';
 import { ui, site } from '../i18n/content';
+
+// GitHub Pages serves this single page for every missing URL, in both languages.
+// It is built in Spanish; on /en/ URLs the script below switches it to English
+// before anything is shown.
 const t = ui.es;
-const home = import.meta.env.BASE_URL;
+const en = ui.en;
+const base = import.meta.env.BASE_URL;
+const sections = ['about', 'experience', 'skills', 'projects', 'contact'] as const;
+const english = {
+	base,
+	lang: 'en-GB',
+	title: `${en.notFound.title} · ${site.name}`,
+	heading: en.notFound.heading,
+	text: en.notFound.text,
+	back: en.notFound.back,
+	home: `${base}en/`,
+	skip: 'Skip to content',
+	navLabel: 'Main',
+	nav: sections.map((id) => en.nav[id]),
+	sections,
+	footer: `© ${new Date().getFullYear()} ${site.name}. ${en.footer.rights}`,
+	madeWith: en.footer.madeWith,
+};
 ---
 
-<Base locale="es" t={t} noindex>
-	<main class="error" data-page="404">
+<Base locale="es" t={t} title={`${t.notFound.title} · ${site.name}`} noindex>
+	<script slot="head" is:inline define:vars={{ english }}>
+		const set = (selector, text) => {
+			const el = document.querySelector(selector);
+			if (el) el.textContent = text;
+		};
+		if (location.pathname.startsWith(english.base + 'en/')) {
+			const root = document.documentElement;
+			root.lang = english.lang;
+			document.title = english.title;
+			// Hide the Spanish text until it has been swapped, so it never flashes.
+			root.style.visibility = 'hidden';
+			document.addEventListener('DOMContentLoaded', () => {
+				try {
+					set('[data-404="heading"]', english.heading);
+					set('[data-404="text"]', english.text);
+					set('[data-404="back"]', english.back);
+					set('.skip', english.skip);
+					set('.site-footer p:first-child', english.footer);
+					set('.site-footer .made-with', english.madeWith);
+					document.querySelector('[data-404="back"]')?.setAttribute('href', english.home);
+					document.querySelector('.brand')?.setAttribute('href', english.home);
+					document.querySelector('.nav')?.setAttribute('aria-label', english.navLabel);
+					document.querySelectorAll('.nav-links a').forEach((a, i) => {
+						a.textContent = english.nav[i];
+						a.setAttribute('href', `${english.home}#${english.sections[i]}`);
+					});
+					document.querySelectorAll('.lang a').forEach((a) => {
+						a.classList.toggle('active', a.getAttribute('lang') === 'en');
+					});
+				} finally {
+					root.style.visibility = '';
+				}
+			});
+		}
+	</script>
+
+	<main id="main" class="error" data-page="404">
 		<div class="blob blob-1" aria-hidden="true"></div>
 		<div class="blob blob-2" aria-hidden="true"></div>
 		<div class="error-card">
@@ -14,10 +71,14 @@ const home = import.meta.env.BASE_URL;
 				{site.monogram}
 			</div>
 			<p class="code">404</p>
-			<h1 class="title">Ups, esta página se ha perdido.</h1>
-			<p class="text">Déjame ayudarte a volver al camino.</p>
-			<a class="btn" href={home}>
-				Volver al inicio
+			<h1 class="title" data-404="heading">
+				{t.notFound.heading}
+			</h1>
+			<p class="text" data-404="text">
+				{t.notFound.text}
+			</p>
+			<a class="btn" href={base} data-404="back">
+				{t.notFound.back}
 			</a>
 		</div>
 	</main>
